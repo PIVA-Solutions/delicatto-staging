@@ -30,6 +30,6 @@ Os dados ficam em `site/config.js`. As perguntas e respostas ficam em `site/inde
 - [ ] Confirmar nota e número de avaliações (5,0 e 18) e enviar o link do perfil (`GOOGLE_PROFILE_URL`).
 
 ## Publicação
-- [ ] Criar o registro DNS no Registro.br: `delicatto` CNAME `almeidaapauloo.github.io`
+- [ ] Criar o registro DNS no Registro.br: `delicatto` CNAME `piva-solutions.github.io`
 - [ ] Depois do DNS, ligar o domínio no GitHub Pages e ativar o HTTPS. Ligar antes tiraria o endereço provisório do ar.
 - [ ] Na produção: remover o `noindex` do `index.html`, trocar `AMBIENTE` para `"producao"` e atualizar o domínio nos metadados.
