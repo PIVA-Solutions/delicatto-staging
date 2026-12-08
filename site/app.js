@@ -246,7 +246,7 @@
     // Na abertura, parte do fio se desenha ao chegar e o resto acompanha a rolagem
     if (f.abertura) return Math.min(1, .45 + window.scrollY / (alt * .6));
     var r = f.svg.getBoundingClientRect();
-    return Math.max(0, Math.min(1, (alt * .92 - r.top) / (Math.min(r.height, alt * .6) + alt * .4)));
+    return Math.max(0, Math.min(1, (alt * .95 - r.top) / Math.max(r.height + alt * .12, alt * .4)));
   }
   function desenhar() {
     quadro = 0;
