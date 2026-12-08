@@ -135,7 +135,9 @@
       itens.forEach(function (x) { partes.push(x.n); });
     }
     $("[data-do-dia]").replaceChildren.apply($("[data-do-dia]"), partes);
-    $("#b-dia").value = dia;
+    // Só acompanha o dia tocado: não apaga uma data que ela já digitou
+    var campo = $("#b-dia");
+    if (campo.dataset.de !== dia || !campo.value) { campo.value = dia; campo.dataset.de = dia; }
   }
   function verMes(m) {
     mes = m; dados = null;
@@ -206,4 +208,6 @@
   if (!A.url) { tela(false); $("[data-erro-entrar]").textContent = "A agenda ainda não foi ligada."; $("#entrar button").disabled = true; return; }
   tela(!!sessao);
   if (sessao) carregar();
+  // Voltou para a aba: busca o que entrou de novo
+  document.addEventListener("visibilitychange", function () { if (!document.hidden && sessao && !$("[data-agenda]").hidden) carregar(); });
 })();
