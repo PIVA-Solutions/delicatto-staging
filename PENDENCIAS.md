@@ -1,15 +1,15 @@
 # Pendências do Espaço Delicatto
 
-Os dados ficam em `site/config.js`. As perguntas e respostas ficam em `site/index.html`.
+O site usa o PIVA Serviços: textos, dados, perguntas e respostas ficam em `site/config.js`. Não edite `site/nucleo/`.
 
 ## Confirmar primeiro
 - [ ] **Endereço.** O site usa Rua Orlando Fratucelli, 37 (agenda online dela, que combina com o card "Estou em novo endereço"). Confirmar, inclusive o CEP 08230-520 (consulta pública). O Google ainda mostra Rua Benedito Gianelli, 291: pedir para ela corrigir o perfil.
-- [ ] **Troca de agenda.** O site tem agenda própria, hoje só com dados de teste. Ela **não conversa com o MinhaAgenda**: com as duas abertas, o mesmo horário pode ser vendido duas vezes. Só abrir para clientes quando a Michelli trocar de agenda (ver "Abrir a agenda").
+- [ ] **Troca de agenda.** O agendamento online é pela PIVA Agenda (empresa `delicatto`), hoje só com dados de teste. Ela **não conversa com o MinhaAgenda**: com as duas abertas, o mesmo horário pode ser vendido duas vezes. Só abrir para clientes quando a Michelli trocar de agenda (ver "Abrir a agenda").
 - [ ] Regras da agenda para ela confirmar: segunda a sexta 10h às 20h, sábado 10h às 12h e 13h às 17h, domingo 10h às 13h; antecedência mínima de 2 horas; até 60 dias à frente; início a cada 30 minutos; sem intervalo entre clientes; até 2 horários futuros por telefone.
 - [x] Número do WhatsApp comercial configurado (08/12/2026). Falta um envio real de teste pelo celular.
 
 ## Serviços e valores
-Tudo segue o MinhaAgenda dela (conferido em 08/12/2026). Para mudar preço ou duração: `site/config.js` **e** a tabela `servicos` no Supabase.
+Tudo segue o MinhaAgenda dela (conferido em 08/12/2026). Preço e duração se mudam no painel da PIVA Agenda; repita em `site/config.js`, que vale se a agenda estiver fora do ar.
 - [ ] Confirmar os preços que divergem do catálogo do WhatsApp e atualizar o catálogo:
 
 | Serviço | Site e agenda | Catálogo |
@@ -21,7 +21,7 @@ Tudo segue o MinhaAgenda dela (conferido em 08/12/2026). Para mudar preço ou du
 | Buço com linha | R$ 45 | R$ 35 |
 
 - [ ] "Buço egípcia" da agenda é o mesmo "Buço com linha" do catálogo? O site tratou como o mesmo serviço.
-- [ ] Os valores por área valem para qual cera? E quanto custa a cera quente? Hoje ela é pedida só pelo WhatsApp.
+- [ ] Os valores por área valem para qual cera? E quanto custa a cera quente? Ela não está na PIVA Agenda, então não aparece na lista de valores enquanto a agenda estiver ligada. Para aparecer, cadastre-a lá.
 - [ ] Delicatto Lips: existe como serviço? Qual o valor? (pronto no config, desligado)
 
 ## Textos para a Michelli revisar
@@ -32,25 +32,22 @@ Tudo segue o MinhaAgenda dela (conferido em 08/12/2026). Para mudar preço ou du
 ## Marca e fotos
 - [ ] Aprovar paleta e visual.
 - [ ] Logo original (vetor ou PNG sem fundo).
-- [ ] Foto dela em boa resolução (`FOTO_MICHELLI`).
-- [ ] Pelo menos 4 fotos boas do espaço, sem rosto de cliente (`FOTOS_ESPACO`). Até lá, a galeria fica oculta.
+- [ ] Foto dela em boa resolução (`profissionais[0].foto`).
+- [ ] Pelo menos 4 fotos boas do espaço, sem rosto de cliente (`fotos` da seção `galeria`). Até lá, a galeria fica oculta.
 
 ## Depoimentos e Google
-- [ ] Autorização para publicar os depoimentos. Depois, ligar `DEPOIMENTOS_VISIVEIS`. O terceiro não tem data visível.
-- [ ] Confirmar nota e número de avaliações (5,0 e 18) e enviar o link do perfil (`GOOGLE_PROFILE_URL`).
+- [ ] Autorização para publicar os depoimentos. Depois, mudar `autorizados` para `true` na seção `depoimentos`. O terceiro não tem data visível.
+- [ ] Confirmar nota e número de avaliações (5,0 e 18) e enviar o link do perfil (`google.link`).
 
 ## Abrir a agenda
-Banco em `supabase/`, projeto `delicatto-homologacao` (São Paulo). Painel dela em `/painel/`.
-- [ ] Levar para o banco os horários já marcados no MinhaAgenda e fechar o agendamento online de lá.
-- [ ] Apagar os agendamentos de teste.
-- [ ] Na tabela `ajustes`: `ambiente` = `producao` e `email_estudio` = e-mail dela.
-- [ ] Criar o acesso dela: usuário no Supabase Auth e linha em `administradoras`.
-- [ ] **Agenda do celular (Android).** `email_estudio` precisa ser a conta Google que ela usa no celular. Com ela, fazer um agendamento de teste, abrir o e-mail "Novo agendamento" no Gmail e tocar **uma vez** em "Adicionar à agenda", na faixa do topo (não usar "Sim / Talvez / Não"). Os próximos entram sozinhos (testado com a conta do Paulo em 08/12/2026). Conferir também se o cancelamento pelo painel retira o horário.
-- [ ] Definir por quanto tempo guardar os dados e revisar `site/privacidade.html` (tirar o aviso de demonstração).
-- [ ] O plano gratuito pausa o projeto depois de 7 dias sem uso. Decidir antes de abrir para clientes.
+A agenda própria e o `/painel/` saíram do site em 08/12/2026. O painel agora é o da PIVA Agenda, em https://agenda.pivasolutions.com.br/painel/. A pasta `supabase/` é o histórico da agenda antiga.
+- [ ] Criar o acesso da Michelli no painel da PIVA Agenda.
+- [ ] Levar os horários já marcados no MinhaAgenda e fechar o agendamento online de lá.
+- [ ] Passar a empresa para produção (passo a passo no README da PIVA Agenda), com OK do Paulo.
+- [ ] Definir por quanto tempo guardar os dados.
 
 ## Publicação
-- Ao mudar CSS ou JS, trocar o `?v=` nos três HTML (`index`, `privacidade`, `painel/index`). Sem isso, o navegador mistura arquivos antigos e novos por até 10 minutos.
+- Enviar para `main` monta as páginas e publica. Testes e atualização do núcleo: README de `piva-servicos`.
 - [x] Criar o registro DNS no Registro.br: `delicatto` CNAME `piva-solutions.github.io`
 - [x] Domínio e HTTPS ligados no GitHub Pages (08/12/2026).
-- [ ] Na produção: remover o `noindex` do `index.html`, trocar `AMBIENTE` para `"producao"` e atualizar o domínio nos metadados.
+- [ ] Na produção: em `site/config.js`, mudar `indexar` para `true` e `dominio` para o endereço final.

@@ -11,13 +11,13 @@ Status: **proposta**, até a Michelli aprovar.
 ## Cores
 | Nome | Cor | Uso |
 | --- | --- | --- |
-| `--bg` | `#FEF1F8` | Fundo principal |
-| `--bg-clara` | `#FFFAFC` | Fundo alternado das seções |
-| `--petala` | `#FBE1EC` | Arcos e estados de toque |
-| `--rose-deco` | `#D4A0A9` | **Só decorativo.** Nunca em texto nem no fundo de botão |
-| `--ink` | `#4A4046` | Texto e traço |
-| `--ink-suave` | `#6B5C65` | Texto de apoio |
-| `--accent` | `#9C5664` | Botões e links |
+| `--fundo` | `#FEF1F8` | Fundo principal |
+| `--fundo-claro` | `#FFFAFC` | Fundo alternado das seções |
+| `--realce` | `#FBE1EC` | Arcos e estados de toque |
+| `--detalhe` | `#D4A0A9` | **Só decorativo.** Nunca em texto nem no fundo de botão |
+| `--cor-texto` | `#4A4046` | Texto e traço |
+| `--texto-suave` | `#6B5C65` | Texto de apoio |
+| `--destaque` | `#9C5664` | Botões e links |
 
 Todo texto segue contraste WCAG AA.
 
@@ -27,7 +27,7 @@ Todo texto segue contraste WCAG AA.
 - As duas são OFL e ficam no próprio site.
 
 ## O fio
-- Traço fino (cerca de 1,5px) em `--ink`, continuação da linha do logo. Desenha-se com a rolagem.
+- Traço fino (cerca de 1,5px) em `--cor-texto`, continuação da linha do logo. Desenha-se com a rolagem.
 - No máximo um por dobra de tela. Hoje: abertura, "Como funciona" e "Quem cuida de você".
 - Não repete o rosto e não passa por cima de texto.
 - Com movimento reduzido, aparece pronto e parado.

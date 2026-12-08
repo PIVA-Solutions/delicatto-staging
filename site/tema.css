@@ -1,0 +1,36 @@
+/* Espaço Delicatto. Regras visuais em BRAND.md */
+@font-face { font-family: "Cormorant Garamond"; src: url("assets/fontes/cormorant-garamond.woff2") format("woff2"); font-weight: 500 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "Cormorant Garamond"; src: url("assets/fontes/cormorant-garamond-italico.woff2") format("woff2"); font-weight: 500; font-style: italic; font-display: swap; }
+@font-face { font-family: "Mulish"; src: url("assets/fontes/mulish.woff2") format("woff2"); font-weight: 400 700; font-style: normal; font-display: swap; }
+/* Reserva com medidas próximas, para o texto não pular quando a fonte chega */
+@font-face { font-family: "Reserva Serifa"; src: local("Georgia"), local("Times New Roman"); size-adjust: 84%; ascent-override: 110%; descent-override: 34%; }
+
+:root {
+  --fundo: #FEF1F8; --fundo-claro: #FFFAFC; --cor-texto: #4A4046; --texto-suave: #6B5C65; --linha: #EFD8E1; --detalhe: #D4A0A9;
+  --destaque: #9C5664; --destaque-forte: #824452; --destaque-ativo: #6F3844; --destaque-texto: #fff; --realce: #FBE1EC; --realce-ativo: #F6D2E0;
+  --campo-borda: #A98391; --campo-fundo: #fff; --campo-exemplo: #7A6A73; --veu: rgba(74, 64, 70, .42);
+  --fonte-titulo: "Cormorant Garamond", "Reserva Serifa", Georgia, serif; --fonte-texto: "Mulish", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --raio-botao: 999px; --raio-campo: 14px; --filtro-foto: sepia(.1) saturate(.92) brightness(1.03);
+}
+body { -webkit-tap-highlight-color: rgba(156, 86, 100, .12); }
+h1 em { white-space: nowrap; }
+.arte-fundo { background: linear-gradient(180deg, #FFFAFC 0%, var(--realce) 62%, rgba(251, 225, 236, 0) 100%); }
+.abertura .arte { inset: auto; left: 1%; top: 15%; width: 91%; }
+
+/* Ornamento: o fio (assets/fio.js) */
+.fio { overflow: visible; pointer-events: none; }
+.fio path { fill: none; stroke: var(--cor-texto); stroke-linecap: round; stroke-linejoin: round; }
+.fio .cauda { fill: var(--cor-texto); stroke: none; }
+.fio .traco { stroke-width: 1.5; stroke-dasharray: 1 1; stroke-dashoffset: 0; }
+.fio-estreito { display: none; }
+.arte .fio { position: absolute; inset: 0; width: 100%; height: 100%; }
+.arte .traco { stroke-width: 1.9; }
+.passos-area .fio-largo { width: 100%; }
+.quem-arte .fio { width: 100%; height: 100%; }
+@media (max-width: 760px) {
+  .fio-largo { display: none; }
+  .fio-estreito { display: block; }
+  .arte .traco { stroke-width: 3; }
+  .passos-area .fio-estreito { position: absolute; left: -6px; top: 0; width: 48px; height: 100%; }
+  .passos { padding-left: 60px; }
+}
