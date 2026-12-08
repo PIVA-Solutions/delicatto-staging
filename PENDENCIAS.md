@@ -6,6 +6,7 @@ O site usa o PIVA Serviços: textos, dados, perguntas e respostas ficam em `site
 - [ ] **Endereço.** O site usa Rua Orlando Fratucelli, 37 (agenda online dela, que combina com o card "Estou em novo endereço"). Confirmar, inclusive o CEP 08230-520 (consulta pública). O Google ainda mostra Rua Benedito Gianelli, 291: pedir para ela corrigir o perfil.
 - [ ] **Troca de agenda.** O agendamento online é pela PIVA Agenda (empresa `delicatto`), hoje só com dados de teste. Ela **não conversa com o MinhaAgenda**: com as duas abertas, o mesmo horário pode ser vendido duas vezes. Só abrir para clientes quando a Michelli trocar de agenda (ver "Abrir a agenda").
 - [ ] Regras da agenda para ela confirmar: segunda a sexta 10h às 20h, sábado 10h às 12h e 13h às 17h, domingo 10h às 13h; antecedência mínima de 2 horas; até 60 dias à frente; início a cada 30 minutos; sem intervalo entre clientes; até 2 horários futuros por telefone.
+- [ ] **Sinal de R$ 40.** O post da agenda de dezembro no Instagram dela pede sinal de R$ 40 (PIX ou link), sem devolução em caso de falta ou de cancelamento fora do prazo. O site não cita nem cobra. Perguntar se vale sempre e qual é o prazo.
 - [x] Número do WhatsApp comercial configurado (08/12/2026). Falta um envio real de teste pelo celular.
 
 ## Serviços e valores
@@ -21,7 +22,8 @@ Tudo segue o MinhaAgenda dela (conferido em 08/12/2026). Preço e duração se m
 | Buço com linha | R$ 45 | R$ 35 |
 
 - [ ] "Buço egípcia" da agenda é o mesmo "Buço com linha" do catálogo? O site tratou como o mesmo serviço.
-- [ ] Os valores por área valem para qual cera? E quanto custa a cera quente? Ela não está na PIVA Agenda, então não aparece na lista de valores enquanto a agenda estiver ligada. Para aparecer, cadastre-a lá.
+- [ ] Os valores por área valem para qual cera? E quanto custa a cera quente? Ela não está na PIVA Agenda, então aparece só no grupo "Métodos", com o botão do WhatsApp. Para dar para escolher, cadastre-a lá.
+- [ ] Microagulhamento aparece no Instagram dela e não está na lista. Ela oferece? Qual o valor?
 - [ ] Delicatto Lips: existe como serviço? Qual o valor? (pronto no config, desligado)
 
 ## Textos para a Michelli revisar

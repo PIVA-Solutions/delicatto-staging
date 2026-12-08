@@ -3,11 +3,11 @@ window.SITE = {
   dominio: "delicatto.pivasolutions.com.br",
   origem: "publica-a-confirmar", // "confirmado" só depois do OK da Michelli
   indexar: false,
-  ornamento: "assets/fio.js",
+  ornamento: "assets/cera.js",
 
   negocio: { nome: "Espaço Delicatto", tipo: "BeautySalon", ano: 2026, areas: ["Itaquera", "Itaim Paulista"] },
   pagina: {
-    titulo: "Espaço Delicatto | Depilação e cuidados com a pele em Itaquera", corTema: "#FEF1F8",
+    titulo: "Espaço Delicatto | Depilação e cuidados com a pele em Itaquera", corTema: "#FFF5F8",
     descricao: "Depilação, sobrancelhas e cuidados com a pele em Itaquera, São Paulo. Atendimento só para mulheres, com hora marcada. Veja os valores e agende online.",
     tituloCompartilhar: "Espaço Delicatto | Cuidado que se sente na pele", descricaoCompartilhar: "Depilação e cuidados com a pele em Itaquera, só para mulheres e com hora marcada.",
     imagem: { src: "assets/compartilhar.png", largura: 1200, altura: 630, alt: "Rosto feminino desenhado em uma linha contínua, do logo do Espaço Delicatto" },
@@ -25,7 +25,7 @@ window.SITE = {
   endereco: { rua: "Rua Orlando Fratucelli, 37", bairro: "Itaquera", cidade: "São Paulo", uf: "SP", cep: "08230-520" },
   google: { visivel: true, nota: "5,0", avaliacoes: 18, link: "" },
 
-  // foto: { src: "assets/michelli.webp", alt: "...", largura: 1200, altura: 1500 }. Sem foto, entra o desenho do fio.
+  // foto: { src: "assets/michelli.webp", alt: "...", largura: 1200, altura: 1500 }. Sem foto, fica só o texto.
   profissionais: [{
     nome: "Michelli Cordeiro", frase: "Michelli Cordeiro é a dona do Espaço Delicatto, e é com ela que você fala no WhatsApp.", foto: null,
     texto: "O estúdio fica em Itaquera e recebe só mulheres, sempre com hora marcada. Se for a sua primeira vez, ou se bater vergonha ou medo de doer, conte para ela. Essa conversa também faz parte do cuidado."
@@ -34,14 +34,14 @@ window.SITE = {
   // Texto com { agenda, pedido }: o primeiro vale com a PIVA Agenda no ar; o segundo, no pedido pelo WhatsApp.
   acao: { agenda: "Agendar online", pedido: "Pedir horário" },
   secoes: [
-    { tipo: "abertura", titulo: "Cuidado que se sente *na pele.*", texto: "Depilação e cuidados com a pele em Itaquera, só para mulheres, com hora marcada e atenção só para você.", imagem: { src: "assets/rosto.webp", largura: 880, altura: 1220, alt: "" } },
-    { tipo: "servicos", menu: "Serviços e valores", titulo: "Serviços e valores", texto: { agenda: "Adicione o que você quer fazer, veja o valor e o tempo, e escolha o horário aqui mesmo.", pedido: "Adicione o que você quer fazer e envie o pedido pelo WhatsApp. O horário é combinado na conversa." } },
+    { tipo: "abertura", titulo: "Cuidado que\n*se sente*\nna pele.", texto: "Depilação e cuidados com a pele em Itaquera, só para mulheres, com hora marcada e atenção só para você.", imagem: { src: "assets/rosto.webp", largura: 880, altura: 1220, alt: "" } },
+    { tipo: "servicos", menu: "Serviços e valores", titulo: "Serviços e valores", texto: { agenda: "Toque no que você quer fazer. O valor e o tempo vão somando, e o horário você escolhe aqui mesmo.", pedido: "Toque no que você quer fazer e envie o pedido pelo WhatsApp. O horário é combinado na conversa." } },
     { tipo: "como", ancora: "como-funciona", menu: "Como funciona", titulo: "Como funciona", passos: [
       { titulo: "Escolha os serviços", texto: "Vá adicionando e veja na hora o valor e o tempo de tudo junto." },
       { titulo: { agenda: "Marque o dia e a hora", pedido: "Conte quando fica melhor" }, texto: { agenda: "Só aparecem os horários livres que cabem no que você escolheu. Informe nome e telefone, e o e-mail se quiser a confirmação.", pedido: "Diga os dias e os períodos que você prefere e envie o pedido pelo WhatsApp." } },
       { titulo: { agenda: "Ficou com dúvida? Chame a Michelli", pedido: "Combine com a Michelli" }, texto: { agenda: "Pelo WhatsApp, ela também combina o que não dá para agendar pelo site, como a cera quente.", pedido: "A confirmação de horário e valores é feita na conversa." } }
     ] },
-    { tipo: "profissionais", ancora: "michelli", menu: "Quem cuida de você", soNoTopo: true, titulo: "Quem cuida de você", arte: true, botao: true },
+    { tipo: "profissionais", ancora: "michelli", menu: "Quem cuida de você", soNoTopo: true, titulo: "Quem cuida de você" },
     // Trechos literais. Só ligar com a autorização das clientes.
     { tipo: "depoimentos", titulo: "O que elas contam", autorizados: false, itens: [
         { texto: "Pra todas as mulheradas que tem medo é só um tabu, vc tem mão de fada", autoria: "Cliente · mar/2023" },

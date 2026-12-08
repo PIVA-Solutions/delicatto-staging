@@ -12,29 +12,33 @@ Status: **proposta**, até a Michelli aprovar.
 | Nome | Cor | Uso |
 | --- | --- | --- |
 | `--fundo` | `#FEF1F8` | Fundo principal |
-| `--fundo-claro` | `#FFFAFC` | Fundo alternado das seções |
-| `--realce` | `#FBE1EC` | Arcos e estados de toque |
+| `--fundo-claro` | `#FFFAFC` | Gavetas e barra do celular |
+| `--realce` | `#FBE1EC` | Estados de toque |
 | `--detalhe` | `#D4A0A9` | **Só decorativo.** Nunca em texto nem no fundo de botão |
 | `--cor-texto` | `#4A4046` | Texto e traço |
 | `--texto-suave` | `#6B5C65` | Texto de apoio |
 | `--destaque` | `#9C5664` | Botões e links |
+| `--mel-claro`, `--mel` | `#F9D6AC`, `#EFB67C` | Cera: serviço escolhido e poça |
+| `--vinho` | `#43232D` | Texto e botões sobre a cera |
+
+A página inicial tem um fundo só, rosa como a parede do estúdio, com a luz mudando aos poucos. Nada de faixas alternadas entre seções.
 
 Todo texto segue contraste WCAG AA.
 
 ## Fontes
-- Títulos: Cormorant Garamond 500/600, com itálico só como destaque.
-- Texto: Mulish 400 a 700. Rótulos em maiúsculas espaçadas, com moderação.
+- Títulos: Cormorant Garamond 500/600, com os títulos de seção inteiros em itálico e em tamanho grande.
+- Texto: Mulish 400 a 700. Sem rótulos em maiúsculas espaçadas.
 - As duas são OFL e ficam no próprio site.
 
-## O fio
-- Traço fino (cerca de 1,5px) em `--cor-texto`, continuação da linha do logo. Desenha-se com a rolagem.
-- No máximo um por dobra de tela. Hoje: abertura, "Como funciona" e "Quem cuida de você".
-- Não repete o rosto e não passa por cima de texto.
-- Com movimento reduzido, aparece pronto e parado.
+## O fio de cera
+- A linha do rosto do logo desce pelo pescoço, engrossa e vira cera cor de mel. Ela escorre pela página inteira, sem interrupção, e enche a poça do contato. É um fio só: não criar outros.
+- Passa ao lado do texto, nunca por cima dele. O caminho fica em `CAMINHO`, em `site/assets/cera.js`, com um traçado para telas largas e outro para o celular.
+- A mesma cera responde ao toque: cobre a linha do serviço escolhido e é puxada quando ele sai.
+- Com movimento reduzido, aparece pronto e parado. Sem WebGL, o fio não aparece e a poça vira cor lisa.
 
 ## Fotos
 - Só ambiente, mãos, produtos e procedimento. Nenhum rosto de cliente.
-- WebP com até 1600px de largura, moldura em arco ou cantos arredondados, tratamento quente via CSS.
+- WebP com até 1600px de largura, cantos arredondados, tratamento quente via CSS.
 - Sem foto boa, usar o fio e a paleta. Nada de banco de imagens com rostos.
 
 ## Texto
