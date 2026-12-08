@@ -6,11 +6,31 @@
 .painel h1:focus { outline: none; }
 #entrar { max-width: 420px; margin: 5vh auto 0; }
 .painel form .botao { margin-top: 20px; }
-.semana-nav { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 18px; }
-.semana-nav .botao { min-height: 46px; padding: 8px; }
 .recado { min-height: 1.65em; margin-top: 12px; color: var(--ink-suave); }
-.dia { padding-block: 18px; border-top: 1px solid var(--linha); }
-.dia h2 { font-variant-numeric: lining-nums; font-size: 1.6rem; line-height: 1.2; }
+.agenda-grade { display: grid; gap: 24px; margin-bottom: 36px; }
+.calendario { padding: 14px clamp(10px, 3vw, 24px) 18px; border-radius: 28px; background: var(--bg-clara); }
+.calendario .mes { margin-top: 0; }
+.calendario .mes h2 { font-size: 1.7rem; font-weight: 600; font-variant-numeric: lining-nums; }
+.cal { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); justify-items: center; }
+.cal button { display: grid; place-items: center; width: 100%; height: 52px; padding: 0; border: 0; background: none; font-variant-numeric: tabular-nums; }
+.cal button span { display: grid; place-items: center; width: 42px; height: 42px; max-width: 100%; border-radius: 50%; transition: background-color .3s, box-shadow .3s; }
+.cal button:hover span { background: var(--petala); }
+.cal .passou { color: var(--ink-suave); }
+.cal .hoje span { font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+.cal .tem span, .cal .tem:hover span { background: var(--accent-forte); color: #fff; font-weight: 700; }
+.cal [aria-pressed="true"] span { box-shadow: 0 0 0 2px var(--bg-clara), 0 0 0 4px var(--rose-deco); }
+.cal-pe { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 16px; margin-top: 8px; padding-inline: 8px; font-size: .92rem; color: var(--ink-suave); }
+.cal-pe p { display: flex; align-items: center; gap: 8px; }
+.bola { width: 14px; height: 14px; border-radius: 50%; background: var(--accent-forte); }
+.dia { scroll-margin-bottom: 24px; }
+.dia h2 { font-variant-numeric: lining-nums; font-size: 1.8rem; line-height: 1.2; }
+@media (min-width: 900px) {
+  .painel main { max-width: 1080px; }
+  .agenda-grade { grid-template-columns: 1.1fr 1fr; gap: 48px; align-items: start; }
+  .cal button { height: 60px; }
+  .cal button span { width: 48px; height: 48px; }
+  .caixa { max-width: 760px; }
+}
 .dia > p { margin-top: 4px; color: var(--ink-suave); }
 .cartao { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 4px 16px; margin-top: 12px; padding: 16px 18px; border-radius: 18px; background: var(--bg-clara); }
 .cartao.bloqueio { background: var(--petala); }

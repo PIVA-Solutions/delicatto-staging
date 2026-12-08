@@ -1,10 +1,10 @@
 /* Painel da agenda. O acesso é conferido no banco a cada chamada; esta tela não guarda dados de clientes. */
 (function () {
   "use strict";
-  var A = window.DELICATTO.AGENDA, FUSO = "America/Sao_Paulo", CHAVE = "delicatto-painel", DIA = 864e5;
+  var A = window.DELICATTO.AGENDA, FUSO = "America/Sao_Paulo", CHAVE = "delicatto-painel";
   var DIAS = ["Domingo", "Segunda", "Terça", "Quarta", "Quinta", "Sexta", "Sábado"];
   var $ = function (s, r) { return (r || document).querySelector(s); };
-  var sessao = null, renovando = null, de = hoje(), vez = 0;
+  var sessao = null, renovando = null, dia = hoje(), mes = dia.slice(0, 7), dados = null, vez = 0;
   try { sessao = JSON.parse(localStorage.getItem(CHAVE)); } catch (e) { /* sem armazenamento: pede a senha a cada visita */ }
 
   function el(tag, classe, conteudo) {
@@ -17,8 +17,10 @@
   function hora(q) { return formato({ hour: "2-digit", minute: "2-digit" }, q); }
   function diaDe(q) { return new Intl.DateTimeFormat("en-CA", { timeZone: FUSO, year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date(q)); }
   function hoje() { return diaDe(Date.now()); }
-  function somarDias(d, n) { return new Date(Date.parse(d + "T12:00:00Z") + n * DIA).toISOString().slice(0, 10); }
-  function nomeDia(d) { var t = formato({ weekday: "long", day: "numeric", month: "long" }, d + "T15:00:00Z"); return (d === hoje() ? "Hoje, " + t : t.charAt(0).toUpperCase() + t.slice(1)); }
+  function somarMes(m, n) { return new Date(Date.UTC(+m.slice(0, 4), +m.slice(5, 7) - 1 + n, 1)).toISOString().slice(0, 7); }
+  function diasDoMes(m) { return new Date(Date.UTC(+m.slice(0, 4), +m.slice(5, 7), 0)).getUTCDate(); }
+  function maiuscula(t) { return t.charAt(0).toUpperCase() + t.slice(1); }
+  function nomeDia(d) { var t = formato({ weekday: "long", day: "numeric", month: "long" }, d + "T15:00:00Z"); return (d === hoje() ? "Hoje, " + t : maiuscula(t)); }
   function reais(v) { return new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" }).format(v); }
   function recado(t) { $("[data-recado]").textContent = t; }
 
@@ -44,7 +46,7 @@
   }
   function tela(dentro) {
     $("#entrar").hidden = dentro; $("[data-agenda]").hidden = !dentro; $("[data-sair]").hidden = !dentro;
-    if (!dentro) $("[data-dias]").replaceChildren();
+    if (!dentro) { dados = null; $("[data-cal]").replaceChildren(); $("[data-do-dia]").replaceChildren(); }
   }
   function sair(texto) { guardar(null); tela(false); $("[data-erro-entrar]").textContent = texto || ""; }
   function problema(e) {
@@ -73,10 +75,10 @@
   function carregar(texto) {
     var n = ++vez;
     recado("Carregando…");
-    return rpc("painel_agenda", { p_de: de, p_dias: 7 }).then(function (r) {
+    return rpc("painel_agenda", { p_de: mes + "-01", p_dias: diasDoMes(mes) }).then(function (r) {
       if (n !== vez) return;
       $("[data-demo]").hidden = r.ambiente === "producao";
-      desenhar(r); desenharTurnos(r.expediente);
+      dados = r; desenhar(); desenharTurnos(r.expediente);
       recado(texto || "");
     }).catch(problema);
   }
@@ -107,20 +109,48 @@
         rpc("painel_desbloquear", { p_id: b.id }).then(function () { return carregar("Horário liberado."); }).catch(function (e) { x.disabled = false; problema(e); });
       }))])]);
   }
-  function desenhar(r) {
-    var blocos = [];
-    for (var i = 0; i < 7; i++) {
-      var d = somarDias(de, i);
-      var itens = r.agendamentos.map(function (g) { return { q: g.inicio, n: cartaoAgendamento(g) }; })
-        .concat(r.bloqueios.map(function (b) { return { q: b.inicio, n: cartaoBloqueio(b) }; }))
-        .filter(function (x) { return diaDe(x.q) === d; })
-        .sort(function (a, b) { return new Date(a.q) - new Date(b.q); });
-      blocos.push(el("section", "dia", [el("h2", "", nomeDia(d))].concat(itens.length ? itens.map(function (x) { return x.n; }) : el("p", "", "Nada marcado."))));
+  function marcadas(d) { return dados ? dados.agendamentos.filter(function (g) { return g.status === "agendado" && diaDe(g.inicio) === d; }).length : 0; }
+  function clientes(n) { return n === 1 ? "1 cliente marcada" : n + " clientes marcadas"; }
+  function desenhar() {
+    var caixas = [], vazios = new Date(mes + "-01T12:00:00Z").getUTCDay(), agora = hoje();
+    for (var i = 0; i < vazios; i++) caixas.push(el("span"));
+    for (var n = 1; n <= diasDoMes(mes); n++) {
+      var d = mes + "-" + String(n).padStart(2, "0"), q = marcadas(d);
+      var b = el("button", (q ? "tem" : "") + (d === agora ? " hoje" : "") + (d < agora ? " passou" : ""), el("span", "", String(n)));
+      b.type = "button"; b.dataset.dia = d; b.setAttribute("aria-pressed", d === dia);
+      b.setAttribute("aria-label", nomeDia(d) + (q ? ", " + clientes(q) : ""));
+      caixas.push(b);
     }
-    $("[data-dias]").replaceChildren.apply($("[data-dias]"), blocos);
+    $("[data-mes-nome]").textContent = maiuscula(formato({ month: "long", year: "numeric" }, mes + "-01T15:00:00Z"));
+    $("[data-cal]").replaceChildren.apply($("[data-cal]"), caixas);
+    desenharDia();
   }
-  document.querySelectorAll("[data-semana]").forEach(function (b) {
-    b.addEventListener("click", function () { var n = +b.dataset.semana; de = n ? somarDias(de, n) : hoje(); carregar(); });
+  function desenharDia() {
+    var total = marcadas(dia), partes = [el("h2", "", nomeDia(dia))];
+    if (dados) {
+      var itens = dados.agendamentos.filter(function (g) { return diaDe(g.inicio) === dia; }).map(function (g) { return { q: g.inicio, n: cartaoAgendamento(g) }; })
+        .concat(dados.bloqueios.filter(function (b) { return diaDe(b.inicio) === dia; }).map(function (b) { return { q: b.inicio, n: cartaoBloqueio(b) }; }))
+        .sort(function (a, b) { return new Date(a.q) - new Date(b.q); });
+      partes.push(el("p", "", total ? clientes(total) : "Nenhuma cliente marcada."));
+      itens.forEach(function (x) { partes.push(x.n); });
+    }
+    $("[data-do-dia]").replaceChildren.apply($("[data-do-dia]"), partes);
+    $("#b-dia").value = dia;
+  }
+  function verMes(m) {
+    mes = m; dados = null;
+    dia = m === hoje().slice(0, 7) ? hoje() : m + "-01";
+    desenhar(); carregar();
+  }
+  document.querySelectorAll("[data-mes]").forEach(function (b) { b.addEventListener("click", function () { verMes(somarMes(mes, +b.dataset.mes)); }); });
+  $("[data-hoje]").addEventListener("click", function () { verMes(hoje().slice(0, 7)); });
+  $("[data-cal]").addEventListener("click", function (ev) {
+    var b = ev.target.closest("[data-dia]");
+    if (!b) return;
+    dia = b.dataset.dia;
+    this.querySelectorAll("[data-dia]").forEach(function (x) { x.setAttribute("aria-pressed", x === b); });
+    desenharDia();
+    $("[data-do-dia]").scrollIntoView({ block: "nearest" });
   });
 
   $("#bloquear").addEventListener("submit", function (ev) {
@@ -131,7 +161,7 @@
     b.disabled = true;
     rpc("painel_bloquear", { p_dia: c.dia.value, p_inicio: c.inicio.value, p_fim: c.fim.value, p_motivo: c.motivo.value }).then(function (r) {
       if (!r.ok) { erro.textContent = r.erro === "tem_agendamento" ? "Já existe cliente marcada nesse período. Cancele ou combine outro horário antes." : "Confira o dia e os horários."; return; }
-      de = c.dia.value; f.reset();
+      dia = c.dia.value; mes = dia.slice(0, 7); dados = null; f.reset(); desenhar();
       return carregar("Horário bloqueado.");
     }).catch(problema).finally(function () { b.disabled = false; });
   });

@@ -28,9 +28,16 @@
   <div data-agenda hidden>
     <p class="demo" data-demo hidden>Demonstração: os agendamentos desta tela são de teste.</p>
     <h1 tabindex="-1">Sua agenda</h1>
-    <nav class="semana-nav" aria-label="Semana"><button class="botao botao-leve" type="button" data-semana="-7">Anterior</button><button class="botao botao-leve" type="button" data-semana="0">Hoje</button><button class="botao botao-leve" type="button" data-semana="7">Próxima</button></nav>
     <p class="recado" role="status" data-recado></p>
-    <div data-dias></div>
+    <div class="agenda-grade">
+      <section class="calendario" aria-label="Calendário">
+        <div class="mes"><button type="button" data-mes="-1" aria-label="Mês anterior"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M9 2L4 7l5 5"/></svg></button><h2 data-mes-nome></h2><button type="button" data-mes="1" aria-label="Próximo mês"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M5 2l5 5-5 5"/></svg></button></div>
+        <div class="cal semana" aria-hidden="true"><span>dom</span><span>seg</span><span>ter</span><span>qua</span><span>qui</span><span>sex</span><span>sáb</span></div>
+        <div class="cal" data-cal></div>
+        <div class="cal-pe"><p><i class="bola" aria-hidden="true"></i>Dia com cliente marcada</p><button class="remover" type="button" data-hoje>Ir para hoje</button></div>
+      </section>
+      <section class="dia" data-do-dia aria-live="polite"></section>
+    </div>
 
     <details class="caixa"><summary>Bloquear um horário</summary>
       <form id="bloquear" novalidate>
