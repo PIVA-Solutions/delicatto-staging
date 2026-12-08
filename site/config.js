@@ -8,8 +8,9 @@ window.DELICATTO = {
   // Só números, com país e DDD. Exemplo de formato: 55 + DDD + número. Vazio = pendente.
   WHATSAPP_NUMBER: "5511986838758",
 
-  // Agenda online da Michelli. Vazio = os botões "Agendar online" somem e fica só o WhatsApp.
-  AGENDA_URL: "https://online.maapp.com.br/espacoDelicatto",
+  // Agenda própria (Supabase). A chave é a "publishable": pública por natureza, só enxerga horários livres.
+  // Vazio = o agendamento pelo site fica desligado e sobra o WhatsApp.
+  AGENDA: { url: "https://iqhbzfcpcrusrcoeeopn.supabase.co", chave: "sb_publishable_Y4Bn5NwQBDB1Oz6M637G5Q_JQxMZdIN" },
 
   INSTAGRAM: "espaco.delicatto",
 
@@ -26,10 +27,10 @@ window.DELICATTO = {
   GOOGLE_RATING_VISIVEL: true,
   GOOGLE_PROFILE_URL: "",
 
-  // Serviços, preços e durações iguais aos da agenda online (conferidos em 08/12/2026).
-  // Mudou lá, mude aqui.
+  // Serviços, preços e durações. Mudou aqui, mude também na tabela "servicos" do banco:
+  // é ela que vale na hora de agendar.
   // preco: número em reais, ou null = "sob consulta". duracao: minutos, ou null.
-  // agenda: false = não existe na agenda online, só pelo WhatsApp. ativo: false esconde o item.
+  // agenda: false = não dá para agendar pelo site, só pelo WhatsApp. ativo: false esconde o item.
   CATEGORIAS: [
     {
       id: "depilacao",

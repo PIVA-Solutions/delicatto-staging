@@ -41,8 +41,7 @@
       <a href="#cuidados">Cuidados</a>
       <a href="#contato">Contato</a>
     </nav>
-    <button class="botao botao-leve topo-pedido" type="button" data-abrir-pedido data-com-itens hidden>Seu pedido <span class="conta" data-conta></span></button>
-    <a class="botao topo-pedir" data-agenda>Agendar online<span class="so-leitor"> (abre o MinhaAgenda)</span></a>
+    <button class="botao topo-pedir" type="button" data-abrir-pedido>Agendar online <span class="conta" data-conta hidden></span></button>
     <button class="menu-botao" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
   </div>
 </header>
@@ -63,7 +62,7 @@
       <h1>Cuidado que se sente <em>na pele.</em></h1>
       <p class="sub">Depilação e cuidados com a pele em Itaquera, só para mulheres, com hora marcada e atenção só para você.</p>
       <div class="acoes">
-        <a class="botao" data-agenda>Agendar online<span class="so-leitor"> (abre o MinhaAgenda)</span></a>
+        <button class="botao" type="button" data-abrir-pedido>Agendar online</button>
         <a class="botao botao-leve" href="#servicos">Ver serviços e valores</a>
       </div>
       <p class="selo" data-selo hidden></p>
@@ -75,10 +74,10 @@
   <div class="faixa">
     <div class="cabeca">
       <h2 id="t-servicos" tabindex="-1">Serviços e valores</h2>
-      <p>Já sabe o que quer? Agende online. Se preferir somar antes, adicione os serviços e veja o valor e o tempo.</p>
+      <p>Adicione o que você quer fazer, veja o valor e o tempo, e escolha o horário aqui mesmo.</p>
     </div>
     <div data-servicos></div>
-    <noscript><p>Veja os serviços e agende pela <a href="https://online.maapp.com.br/espacoDelicatto">agenda online</a>.</p></noscript>
+    <noscript><p>Para ver os valores e marcar um horário, fale com a Michelli pelo <a href="https://wa.me/5511986838758">WhatsApp</a>.</p></noscript>
   </div>
 </section>
 
@@ -89,9 +88,9 @@
       <svg class="fio fio-largo" viewBox="0 0 1120 120" aria-hidden="true" data-fio><path class="traco" pathLength="1" d="M-400 70C-240 20-120 96 0 78C36 72 62 44 44 26C26 10 2 34 22 62C60 112 250 30 380 74C424 88 448 46 428 28C408 12 386 38 406 64C450 116 630 34 756 76C800 90 826 46 806 28C786 12 762 38 784 64C840 126 1010 20 1140 60C1280 100 1400 40 1560 66"/></svg>
       <svg class="fio fio-estreito" viewBox="0 0 60 480" preserveAspectRatio="none" aria-hidden="true" data-fio><path class="traco" pathLength="1" d="M34-30C10 0 12 14 26 22C42 30 48 10 34 6C14 2 10 60 24 100C36 136 16 150 22 176C30 196 48 180 36 168C18 154 10 220 26 262C38 296 14 312 22 336C30 356 48 340 36 328C18 314 12 380 28 430C34 452 24 470 30 500"/></svg>
       <ol class="passos">
-        <li><h3>Veja os serviços e valores</h3><p>Compare preços e tempo. Se quiser, vá adicionando para saber quanto fica.</p></li>
-        <li><h3>Escolha o horário na agenda online</h3><p>Selecione os serviços e informe nome e telefone. Deixe seu e-mail se quiser receber os avisos do agendamento.</p></li>
-        <li><h3>Ficou com dúvida? Chame a Michelli</h3><p>Pelo WhatsApp, ela também atende o que não está na agenda, como a cera quente.</p></li>
+        <li><h3>Escolha os serviços</h3><p>Vá adicionando e veja na hora o valor e o tempo de tudo junto.</p></li>
+        <li><h3>Marque o dia e a hora</h3><p>Só aparecem os horários livres que cabem no que você escolheu. Informe nome e telefone, e o e-mail se quiser a confirmação.</p></li>
+        <li><h3>Ficou com dúvida? Chame a Michelli</h3><p>Pelo WhatsApp, ela também combina o que não dá para agendar pelo site, como a cera quente.</p></li>
       </ol>
     </div>
   </div>
@@ -106,7 +105,7 @@
       <h2 id="t-quem">Quem cuida de você</h2>
       <p class="quem-frase">Michelli Cordeiro é a dona do Espaço Delicatto, e é com ela que você fala no WhatsApp.</p>
       <p>O estúdio fica em Itaquera e recebe só mulheres, sempre com hora marcada. Se for a sua primeira vez, ou se bater vergonha ou medo de doer, conte para ela. Essa conversa também faz parte do cuidado.</p>
-      <a class="botao" data-agenda>Agendar online<span class="so-leitor"> (abre o MinhaAgenda)</span></a>
+      <button class="botao" type="button" data-abrir-pedido>Agendar online</button>
     </div>
   </div>
 </section>
@@ -148,7 +147,7 @@
       <ul class="avisos"><li>Somente com hora marcada</li><li>Atendimento exclusivo feminino</li></ul>
       <p>Novidades e bastidores no Instagram <a class="ligacao" data-instagram target="_blank" rel="noopener"></a></p>
       <div class="acoes">
-        <a class="botao" data-agenda>Agendar online<span class="so-leitor"> (abre o MinhaAgenda)</span></a>
+        <button class="botao" type="button" data-abrir-pedido>Agendar online</button>
         <a class="botao botao-leve" data-duvida>Tirar uma dúvida no WhatsApp</a>
       </div>
     </div>
@@ -164,20 +163,23 @@
       <a href="#como-funciona">Como funciona</a>
       <a href="#cuidados">Cuidados</a>
       <a href="#contato">Contato</a>
+      <a href="privacidade.html">Privacidade</a>
       <a data-instagram target="_blank" rel="noopener"></a>
     </nav>
     <p class="rodape-fim"><span>© 2026 Espaço Delicatto</span><a href="https://pivasolutions.com.br" target="_blank" rel="noopener">Site por PIVA Solutions</a></p>
   </div>
 </footer>
 
-<div class="barra" role="region" aria-label="Agendamento"><button class="botao botao-leve" type="button" data-abrir-pedido data-com-itens data-barra-conta hidden></button><a class="botao" data-agenda>Agendar online<span class="so-leitor"> (abre o MinhaAgenda)</span></a></div>
+<div class="barra" role="region" aria-label="Agendamento"><button class="botao" type="button" data-abrir-pedido>Agendar online <span class="conta" data-conta hidden></span></button></div>
 
 <dialog class="gaveta" id="pedido" aria-labelledby="t-pedido">
   <div class="gaveta-topo"><h2 id="t-pedido" tabindex="-1">Seu pedido</h2><button class="fechar" type="button" data-fechar>Fechar</button></div>
   <div class="gaveta-corpo">
+    <p class="demo" data-demo hidden>Site em demonstração: os horários marcados aqui são de teste.</p>
+    <div data-etapa="servicos">
     <p class="vazio" data-vazio>Comece escolhendo o que você quer fazer.</p>
     <ul class="itens" data-itens aria-label="Serviços escolhidos"></ul>
-    <p class="subtotal" data-subtotal hidden><span>Subtotal dos serviços com preço<small data-tempo></small></span> <strong></strong></p>
+    <p class="subtotal" data-subtotal hidden><span>Total<small data-tempo></small></span> <strong></strong></p>
     <div class="consulta" data-consulta hidden><h3>Valor a confirmar</h3><ul class="itens" data-itens-consulta aria-label="Serviços com valor a confirmar"></ul></div>
     <details class="mais" data-mais><summary>Adicionar serviços</summary><div class="opcoes" data-opcoes></div></details>
     <details class="whats" data-whats><summary>Pedir pelo WhatsApp</summary>
@@ -194,9 +196,39 @@
       <a class="botao botao-leve" data-enviar>Enviar pedido pelo WhatsApp</a>
       <p class="nota">A Michelli confirma o seu horário na conversa.</p>
     </details>
+    </div>
+
+    <div data-etapa="horario" hidden>
+      <p class="resumo-linha" data-resumo></p>
+      <div class="estado" data-estado hidden><p></p><button class="botao botao-leve" type="button" data-recarregar>Tentar de novo</button><a class="ligacao" data-duvida>Falar com a Michelli no WhatsApp</a></div>
+      <div data-calendario hidden>
+        <div class="mes"><button type="button" data-mes="-1" aria-label="Mês anterior"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M9 2L4 7l5 5"/></svg></button><h3 data-mes-nome></h3><button type="button" data-mes="1" aria-label="Próximo mês"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M5 2l5 5-5 5"/></svg></button></div>
+        <div class="grade semana" aria-hidden="true"><span>dom</span><span>seg</span><span>ter</span><span>qua</span><span>qui</span><span>sex</span><span>sáb</span></div>
+        <div class="grade" data-grade role="group" aria-label="Dias com horário livre"></div>
+        <div class="horas" data-horas></div>
+      </div>
+    </div>
+
+    <div data-etapa="dados" hidden>
+      <dl class="resumo" data-resumo-dados></dl>
+      <form id="dados" novalidate>
+        <div class="campo"><label for="c-nome">Seu nome</label><input id="c-nome" name="nome" type="text" maxlength="80" autocomplete="name" required aria-describedby="e-nome"><p class="erro" id="e-nome"></p></div>
+        <div class="campo"><label for="c-telefone">Celular com DDD</label><input id="c-telefone" name="telefone" type="tel" maxlength="20" autocomplete="tel-national" required aria-describedby="e-telefone"><p class="erro" id="e-telefone"></p></div>
+        <div class="campo"><label for="c-email">E-mail <small>(opcional, para receber a confirmação)</small></label><input id="c-email" name="email" type="email" maxlength="254" autocomplete="email" aria-describedby="e-email"><p class="erro" id="e-email"></p></div>
+        <div class="campo aceite"><input id="c-aceite" name="aceite" type="checkbox" required aria-describedby="e-aceite"><label for="c-aceite">Li o <a href="privacidade.html" target="_blank" rel="noopener">aviso de privacidade<span class="so-leitor"> (abre em outra aba)</span></a> e aceito o uso dos meus dados para este agendamento.</label><p class="erro" id="e-aceite"></p></div>
+        <button class="so-leitor" type="submit" tabindex="-1" aria-hidden="true">Agendar</button>
+      </form>
+      <div class="falha" data-falha hidden><p></p><a class="ligacao" data-duvida>Falar com a Michelli no WhatsApp</a></div>
+    </div>
+
+    <div data-etapa="pronto" hidden>
+      <dl class="resumo" data-resumo-pronto></dl>
+      <p class="nota" data-pronto-email></p>
+      <p class="nota">Precisa mudar ou cancelar? <a class="ligacao" data-duvida>Fale com a Michelli no WhatsApp</a></p>
+    </div>
   </div>
   <div class="gaveta-pe">
-    <a class="botao" data-agenda>Escolher horário na agenda<span class="so-leitor"> (abre o MinhaAgenda)</span></a>
+    <div class="pe-botoes"><button class="botao botao-leve" type="button" data-voltar hidden>Voltar</button><button class="botao" type="button" data-avancar></button></div>
     <p data-dica></p>
   </div>
 </dialog>

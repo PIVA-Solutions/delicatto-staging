@@ -1,0 +1,38 @@
+/* Painel da agenda: usa as cores e os campos do estilo.css */
+:root { --barra: 0px !important; }
+.painel main { max-width: 760px; padding-block: 24px 80px; }
+.painel-logo { width: 98px; margin-right: auto; }
+.painel h1 { font-size: clamp(2.2rem, 6vw, 3rem); }
+.painel h1:focus { outline: none; }
+#entrar { max-width: 420px; margin: 5vh auto 0; }
+.painel form .botao { margin-top: 20px; }
+.semana-nav { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 18px; }
+.semana-nav .botao { min-height: 46px; padding: 8px; }
+.recado { min-height: 1.65em; margin-top: 12px; color: var(--ink-suave); }
+.dia { padding-block: 18px; border-top: 1px solid var(--linha); }
+.dia h2 { font-variant-numeric: lining-nums; font-size: 1.6rem; line-height: 1.2; }
+.dia > p { margin-top: 4px; color: var(--ink-suave); }
+.cartao { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 4px 16px; margin-top: 12px; padding: 16px 18px; border-radius: 18px; background: var(--bg-clara); }
+.cartao.bloqueio { background: var(--petala); }
+.cartao.bloqueio .remover { color: var(--accent-forte); }
+.cartao.cancelado { background: none; border: 1px dashed var(--rose-deco); }
+.cartao .horario { font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.4; }
+.cartao .horario small { display: block; font-weight: 400; color: var(--ink-suave); }
+.cartao strong { overflow-wrap: anywhere; }
+.cartao p { color: var(--ink-suave); line-height: 1.45; overflow-wrap: anywhere; }
+.cartao .opcoes-cartao { display: flex; flex-wrap: wrap; gap: 4px 20px; align-items: center; }
+.cartao .ligacao { padding-block: 10px; }
+.caixa { border-top: 1px solid var(--linha); }
+.caixa summary { display: flex; align-items: center; min-height: 60px; font-family: var(--serifa); font-size: 1.5rem; font-weight: 600; }
+.caixa form { padding-bottom: 28px; }
+.linha-campos { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 0 12px; }
+.painel .campo input { padding-inline: 14px; min-width: 0; }
+.turno { display: grid; grid-template-columns: 92px repeat(4, minmax(0, 1fr)); gap: 8px; align-items: center; padding-block: 8px; border: 0; margin: 0; }
+.turno input { width: 100%; min-width: 0; min-height: 46px; padding: 6px 8px; border: 1px solid #A98391; border-radius: 12px; background: #fff; font-size: 1rem; }
+@media (max-width: 620px) {
+  .linha-campos { grid-template-columns: 1fr 1fr; }
+  .linha-campos .campo:first-child { grid-column: 1 / -1; }
+  .turno { grid-template-columns: 1fr 1fr; padding-block: 12px; }
+  .turno b { grid-column: 1 / -1; }
+  .cartao { grid-template-columns: 62px minmax(0, 1fr); padding-inline: 14px; }
+}

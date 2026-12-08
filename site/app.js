@@ -71,12 +71,6 @@
   }
   $$("[data-duvida]").forEach(function (a) { ligarWhats(a, "Olá, Michelli! Vim pelo site e queria tirar uma dúvida.\n#SITE"); });
 
-  /* ---------- Agenda online ---------- */
-  $$("[data-agenda]").forEach(function (a) {
-    if (!C.AGENDA_URL) { a.hidden = true; return; }
-    a.href = C.AGENDA_URL; a.target = "_blank"; a.rel = "noopener";
-  });
-
   /* ---------- Conteúdo do config ---------- */
   var caixa = $("[data-servicos]");
   C.CATEGORIAS.forEach(function (cat) {
@@ -169,14 +163,9 @@
     $("[data-vazio]").hidden = n > 0;
     var minutos = com.reduce(function (t, s) { return t + (s.duracao || 0); }, 0);
     $("[data-tempo]").textContent = minutos ? "cerca de " + tempo(minutos) : "";
-    // O que não existe na agenda online só pode ser pedido pelo WhatsApp
-    var fora = lista.filter(function (s) { return !s.agenda || !C.AGENDA_URL; }), soFora = n > 0 && fora.length === n;
     $("[data-whats]").hidden = !n;
-    if (fora.length) $("[data-whats]").open = true;
-    $(".gaveta-pe").hidden = !C.AGENDA_URL || soFora;
-    $("[data-dica]").textContent = fora.length
-      ? fora.map(function (s) { return s.nome; }).join(", ") + ": só pelo WhatsApp, fora da agenda online."
-      : n ? "Na agenda, selecione de novo estes serviços." : "A agenda abre em outra aba.";
+    if (foraDaAgenda().length) $("[data-whats]").open = true;
+    rodape();
     var resto = servicos.filter(function (s) { return lista.indexOf(s) < 0; });
     mais.hidden = !resto.length;
     $("[data-opcoes]").replaceChildren.apply($("[data-opcoes]"), resto.map(function (s) {
@@ -184,9 +173,10 @@
       b.setAttribute("aria-label", "Adicionar " + s.nome);
       return b;
     }));
-    $$("[data-com-itens]").forEach(function (b) { b.hidden = !n; });
-    $("[data-conta]").replaceChildren(String(n), el("span", "so-leitor", n === 1 ? " serviço escolhido" : " serviços escolhidos"));
-    $("[data-barra-conta]").textContent = n + (n === 1 ? " serviço" : " serviços");
+    $$("[data-conta]").forEach(function (c) {
+      c.hidden = !n;
+      c.replaceChildren(String(n), el("span", "so-leitor", n === 1 ? " serviço escolhido" : " serviços escolhidos"));
+    });
     atualizarMensagem();
     salvar();
   }
@@ -199,6 +189,7 @@
 
   function abrir(botao) {
     origem = botao;
+    mostrar("servicos");
     mais.open = !pedido.ids.length;
     gaveta.classList.remove("saindo");
     // O leitor de tela só anuncia avisos de dentro do diálogo aberto
@@ -210,7 +201,7 @@
   }
   var parado = window.matchMedia("(prefers-reduced-motion: reduce)");
   function fechar() {
-    if (!gaveta.open || gaveta.classList.contains("saindo")) return;
+    if (enviando || !gaveta.open || gaveta.classList.contains("saindo")) return;
     gaveta.classList.add("saindo");
     setTimeout(function () { gaveta.close(); }, parado.matches ? 0 : 300);
   }
@@ -218,8 +209,7 @@
     gaveta.classList.remove("saindo");
     document.body.classList.remove("travado");
     document.body.append(aviso);
-    // Pedido esvaziado: o botão de origem some, e o foco vai para a lista de serviços
-    (origem && !origem.hidden ? origem : $("#t-servicos")).focus({ preventScroll: true });
+    origem.focus({ preventScroll: true });
   });
   gaveta.addEventListener("cancel", function (e) { e.preventDefault(); fechar(); });
   gaveta.addEventListener("click", function (e) { if (e.target === gaveta) fechar(); });
@@ -227,7 +217,7 @@
     if (e.key === "Escape") { e.preventDefault(); fechar(); return; }
     if (e.key !== "Tab") return;
     // O Safari pula links no Tab: a ordem é conduzida aqui para o foco nunca sair da gaveta
-    var f = $$("button, a[href], input, summary", gaveta).filter(function (x) { return x.checkVisibility ? x.checkVisibility() : x.getClientRects().length; });
+    var f = $$("button:not(:disabled):not([tabindex='-1']), a[href], input, summary", gaveta).filter(function (x) { return x.checkVisibility ? x.checkVisibility() : x.getClientRects().length; });
     var i = f.indexOf(document.activeElement), passo = e.shiftKey ? (i < 0 ? f.length - 1 : i - 1) : i + 1;
     e.preventDefault();
     f[(passo + f.length) % f.length].focus();
@@ -238,6 +228,12 @@
     if (!b) return;
     if (b.hasAttribute("data-abrir-pedido")) abrir(b);
     else if (b.hasAttribute("data-fechar")) fechar();
+    else if (b.hasAttribute("data-avancar")) avancar();
+    else if (b.hasAttribute("data-voltar")) ir(etapa === "dados" ? "horario" : "servicos");
+    else if (b.hasAttribute("data-recarregar")) buscarHorarios();
+    else if (b.dataset.mes) { mes = somarMes(mes, +b.dataset.mes); desenharMes(); }
+    else if (b.dataset.dia) { dia = b.dataset.dia; inicio = ""; desenharMes(); $('[data-dia="' + dia + '"]').focus({ preventScroll: true }); $("[data-horas]").scrollIntoView({ block: "nearest" }); }
+    else if (b.dataset.inicio) { inicio = b.dataset.inicio; marcarHora(); }
     else if (b.dataset.id) alternar(b.dataset.id);
     else if (b.dataset.remover || b.dataset.incluir) {
       alternar(b.dataset.remover || b.dataset.incluir);
@@ -257,6 +253,205 @@
     });
   });
   campoDias.addEventListener("input", function () { pedido.dias = campoDias.value; atualizarMensagem(); salvar(); });
+
+  /* ---------- Agendamento: serviços, horário, dados, pronto ---------- */
+  var FUSO = "America/Sao_Paulo", TITULOS = { servicos: "Seu pedido", horario: "Dia e horário", dados: "Seus dados", pronto: "Horário agendado" };
+  var temAgenda = !!(C.AGENDA.url && C.AGENDA.chave);
+  var etapa, dias, mes, dia, inicio, busca, buscaN, tentativa, enviando, form;
+
+  function data(opcoes, quando, fuso) { opcoes.timeZone = fuso || FUSO; return new Intl.DateTimeFormat("pt-BR", opcoes).format(quando); }
+  function diaLongo(quando) { return data({ weekday: "long", day: "numeric", month: "long" }, new Date(quando)); }
+  function hora(quando) { return data({ hour: "2-digit", minute: "2-digit" }, new Date(quando)); }
+  function somarMes(m, n) { return new Date(Date.UTC(+m.slice(0, 4), +m.slice(5, 7) - 1 + n, 1)).toISOString().slice(0, 7); }
+  function agendaveis() { return temAgenda ? escolhidos().filter(function (s) { return s.agenda; }) : []; }
+  function foraDaAgenda() { return escolhidos().filter(function (s) { return !s.agenda || !temAgenda; }); }
+  function ids() { return agendaveis().map(function (s) { return s.id; }); }
+  function minutos() { return agendaveis().reduce(function (t, s) { return t + s.duracao; }, 0); }
+
+  function rpc(nome, corpo) {
+    var corte = new AbortController(), relogio = setTimeout(function () { corte.abort(); }, 15000);
+    return fetch(C.AGENDA.url + "/rest/v1/rpc/" + nome, {
+      method: "POST", signal: corte.signal, headers: { apikey: C.AGENDA.chave, "Content-Type": "application/json" }, body: JSON.stringify(corpo)
+    }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).finally(function () { clearTimeout(relogio); });
+  }
+
+  function rodape() {
+    var fora = foraDaAgenda(), n = escolhidos().length, b = $("[data-avancar]"), dica = "";
+    $(".gaveta-pe").hidden = !temAgenda || (etapa === "servicos" && n > 0 && !agendaveis().length);
+    $("[data-voltar]").hidden = etapa === "servicos" || etapa === "pronto";
+    if (etapa === "servicos") dica = !n ? "Escolha pelo menos um serviço." : fora.length ? fora.map(function (s) { return s.nome; }).join(", ") + " não entra neste agendamento: combine pelo WhatsApp." : "";
+    if (etapa === "horario" && inicio) dica = diaLongo(inicio) + ", às " + hora(inicio);
+    b.textContent = { servicos: "Escolher horário", horario: "Continuar", dados: enviando ? "Agendando…" : "Agendar", pronto: "Concluir" }[etapa];
+    b.hidden = etapa === "horario" && $("[data-calendario]").hidden;
+    b.disabled = !!enviando;
+    $("[data-dica]").textContent = dica;
+  }
+  function mostrar(nova) {
+    etapa = nova;
+    $$("[data-etapa]").forEach(function (x) { x.hidden = x.dataset.etapa !== nova; });
+    $("#t-pedido").textContent = TITULOS[nova];
+    rodape();
+  }
+  function ir(nova) {
+    mostrar(nova);
+    $(".gaveta-corpo").scrollTop = 0;
+    $("#t-pedido").focus({ preventScroll: true });
+    if (nova === "horario") buscarHorarios();
+    if (nova === "dados") { $("[data-falha]").hidden = true; resumir($("[data-resumo-dados]"), inicio, agendaveis()); }
+  }
+
+  function resumir(dl, quando, lista) {
+    function par(t, v, classe) { return el("div", "", [el("dt", "", t), el("dd", classe, v)]); }
+    var d = diaLongo(quando);
+    dl.replaceChildren(
+      par("Quando", d.charAt(0).toUpperCase() + d.slice(1) + ", às " + hora(quando), "quando"),
+      par(lista.length === 1 ? "Serviço" : "Serviços", lista.map(function (s) { return s.nome; }).join(", ")),
+      par("Valor e tempo", reais(somar(lista)) + ", cerca de " + tempo(lista.reduce(function (t, s) { return t + s.duracao; }, 0))),
+      par("Onde", E.rua + ", " + E.bairro));
+  }
+
+  // Sem botão = só um aviso de espera
+  function estado(texto, botao) {
+    $("[data-estado]").hidden = !texto;
+    $("[data-estado] p").textContent = texto;
+    $("[data-estado] button").hidden = !botao;
+    $("[data-estado] a").hidden = !botao;
+    $("[data-calendario]").hidden = !!texto;
+    if (texto) aviso.textContent = texto;
+    rodape();
+  }
+  function buscarHorarios(recado) {
+    var vez = buscaN = (buscaN || 0) + 1, lista = ids(), chave = lista.join();
+    if (busca !== chave) { dia = inicio = ""; mes = ""; busca = chave; }
+    $("[data-resumo]").textContent = recado || "Horários livres para " + (lista.length === 1 ? "1 serviço" : lista.length + " serviços") + ", cerca de " + tempo(minutos()) + ".";
+    estado("Buscando os horários livres…");
+    rpc("horarios_livres", { p_servicos: lista }).then(function (r) {
+      if (vez !== buscaN) return;
+      if (!r.ok) return estado(r.erro === "agenda_fechada" ? "O agendamento pelo site está fechado no momento." : "Um dos serviços não está disponível para agendar agora.", true);
+      dias = r.dias;
+      if (!dias.length) return estado("Não há horário livre para esse tempo nas próximas semanas.", true);
+      var atual = dias.find(function (d) { return d.dia === dia; });
+      if (!atual) { atual = dias[0]; dia = atual.dia; }
+      if (atual.horarios.indexOf(inicio) < 0) inicio = "";
+      mes = dia.slice(0, 7);
+      estado("");
+      desenharMes();
+      aviso.textContent = recado || "Horários carregados.";
+    }).catch(function () { if (vez === buscaN) estado("Não foi possível carregar os horários. Verifique sua internet.", true); });
+  }
+  function desenharMes() {
+    var nomeMes = data({ month: "long", year: "numeric" }, new Date(mes + "-01T12:00:00Z"), "UTC");
+    var vazios = new Date(mes + "-01T12:00:00Z").getUTCDay(), total = new Date(Date.UTC(+mes.slice(0, 4), +mes.slice(5, 7), 0)).getUTCDate(), caixas = [];
+    for (var i = 0; i < vazios; i++) caixas.push(el("span"));
+    for (var n = 1; n <= total; n++) {
+      var d = mes + "-" + String(n).padStart(2, "0"), livre = dias.find(function (x) { return x.dia === d; }), b = el("button", "", String(n));
+      b.type = "button";
+      if (livre) {
+        b.dataset.dia = d; b.setAttribute("aria-pressed", d === dia);
+        b.setAttribute("aria-label", diaLongo(livre.horarios[0]));
+      } else b.disabled = true;
+      caixas.push(b);
+    }
+    $("[data-mes-nome]").textContent = nomeMes.charAt(0).toUpperCase() + nomeMes.slice(1);
+    $('[data-mes="-1"]').disabled = mes <= dias[0].dia.slice(0, 7);
+    $('[data-mes="1"]').disabled = mes >= dias[dias.length - 1].dia.slice(0, 7);
+    $("[data-grade]").replaceChildren.apply($("[data-grade]"), caixas);
+    if (gaveta.contains(document.activeElement) && document.activeElement.disabled) $("#t-pedido").focus({ preventScroll: true });
+
+    var doDia = dias.find(function (x) { return x.dia === dia; }), partes = [];
+    if (doDia && dia.slice(0, 7) === mes) {
+      var titulo = diaLongo(doDia.horarios[0]);
+      partes.push(el("h3", "", titulo.charAt(0).toUpperCase() + titulo.slice(1)));
+      [["Manhã", "00", "12"], ["Tarde", "12", "18"], ["Noite", "18", "24"]].forEach(function (p) {
+        var hs = doDia.horarios.filter(function (h) { var x = hora(h); return x >= p[1] && x < p[2]; });
+        if (hs.length) partes.push(el("h4", "", p[0]), el("div", "", hs.map(function (h) { var b = el("button", "", hora(h)); b.type = "button"; b.dataset.inicio = h; return b; })));
+      });
+    } else partes.push(el("p", "nota", "Toque em um dia para ver os horários."));
+    $("[data-horas]").replaceChildren.apply($("[data-horas]"), partes);
+    marcarHora();
+  }
+  function marcarHora() {
+    $$("[data-inicio]").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.inicio === inicio); });
+    rodape();
+  }
+
+  function avancar() {
+    if (etapa === "pronto") return fechar();
+    if (etapa === "servicos") {
+      if (agendaveis().length) return ir("horario");
+      mais.open = true; aviso.textContent = "Escolha pelo menos um serviço."; $("summary", mais).focus();
+      return;
+    }
+    if (etapa === "horario") {
+      if (inicio) return ir("dados");
+      $("[data-dica]").textContent = aviso.textContent = "Toque em um horário para continuar.";
+      return;
+    }
+    enviarAgendamento();
+  }
+
+  form = $("#dados");
+  var ERROS = {
+    nome: "Escreva o seu nome.", telefone: "Confira o número, com DDD. Exemplo de formato: (11) 90000-0000.",
+    email: "Confira o e-mail, ou deixe em branco.", aceite: "Marque para continuar."
+  };
+  function marcarErro(campo, texto) {
+    form.elements[campo].setAttribute("aria-invalid", !!texto);
+    $("#e-" + campo).textContent = texto || "";
+  }
+  function fone() { var t = form.elements.telefone.value.replace(/\D/g, ""); return /^55\d{10,11}$/.test(t) ? t.slice(2) : t; }
+  function falhou(texto) { $("[data-falha] p").textContent = aviso.textContent = texto; $("[data-falha]").hidden = false; $("[data-falha]").scrollIntoView({ block: "nearest" }); }
+
+  function enviarAgendamento() {
+    if (enviando) return;
+    var f = form.elements, email = f.email.value.trim(), ruins = [];
+    if (f.nome.value.trim().length < 2) ruins.push("nome");
+    if (!/^[1-9][1-9](9\d{8}|[2-5]\d{7})$/.test(fone())) ruins.push("telefone");
+    if (email && !/^[^@\s<>",;]+@[^@\s<>",;]+\.[a-z]{2,}$/i.test(email)) ruins.push("email");
+    if (!f.aceite.checked) ruins.push("aceite");
+    Object.keys(ERROS).forEach(function (c) { marcarErro(c, ruins.indexOf(c) > -1 ? ERROS[c] : ""); });
+    $("[data-falha]").hidden = true;
+    if (ruins.length) { f[ruins[0]].focus(); return; }
+
+    var lista = agendaveis(), corpo = { p_servicos: ids(), p_inicio: inicio, p_nome: f.nome.value.trim(), p_telefone: fone(), p_email: email || null, p_aceite: true };
+    // A mesma tentativa leva sempre a mesma chave: repetir nunca marca duas vezes
+    var assinatura = JSON.stringify(corpo);
+    if (!tentativa || tentativa.assinatura !== assinatura) tentativa = { assinatura: assinatura, chave: crypto.randomUUID() };
+    corpo.p_chave = tentativa.chave;
+    enviando = true; rodape();
+    rpc("agendar", corpo).then(function (r) {
+      enviando = false;
+      if (r.ok) return concluir(r, lista, email);
+      rodape();
+      if (ERROS[r.erro]) { marcarErro(r.erro, ERROS[r.erro]); f[r.erro].focus(); return; }
+      if (r.erro === "horario_ocupado") {
+        inicio = ""; mostrar("horario"); $("#t-pedido").focus({ preventScroll: true });
+        return buscarHorarios("Esse horário acabou de ser preenchido. Escolha outro, por favor.");
+      }
+      falhou({
+        limite_telefone: "Este telefone já tem horários marcados. Para marcar mais um, fale com a Michelli.",
+        muitos_pedidos: "Há muitos agendamentos neste momento. Tente de novo daqui a pouco.",
+        agenda_fechada: "O agendamento pelo site está fechado no momento."
+      }[r.erro] || "Não foi possível agendar. Volte, escolha o horário de novo e tente mais uma vez.");
+    }).catch(function () {
+      enviando = false; rodape();
+      falhou("A conexão falhou antes da resposta. Toque em Agendar de novo: o horário não será marcado duas vezes.");
+    });
+  }
+  function concluir(r, lista, email) {
+    resumir($("[data-resumo-pronto]"), r.inicio, lista);
+    $("[data-pronto-email]").textContent = !email ? "" : C.AMBIENTE === "staging" ? "Na demonstração, o e-mail de confirmação só chega a endereços de teste." : "A confirmação vai para " + email + ".";
+    pedido.ids = pedido.ids.filter(function (id) { return !lista.some(function (s) { return s.id === id; }); });
+    tentativa = null; inicio = dia = busca = ""; form.reset();
+    ir("pronto");
+    atualizar();
+    aviso.textContent = "Horário agendado.";
+  }
+  form.addEventListener("submit", function (e) { e.preventDefault(); enviarAgendamento(); });
+  form.addEventListener("input", function (e) { if (e.target.getAttribute("aria-invalid") === "true") marcarErro(e.target.name, ""); });
+
+  $("[data-demo]").hidden = C.AMBIENTE !== "staging" || !temAgenda;
+  mostrar("servicos");
   atualizar();
 
   /* ---------- Menu do celular ---------- */

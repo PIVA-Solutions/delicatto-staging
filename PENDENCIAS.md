@@ -4,11 +4,12 @@ Os dados ficam em `site/config.js`. As perguntas e respostas ficam em `site/inde
 
 ## Confirmar primeiro
 - [ ] **Endereço.** O site usa Rua Orlando Fratucelli, 37 (agenda online dela, que combina com o card "Estou em novo endereço"). Confirmar, inclusive o CEP 08230-520 (consulta pública). O Google ainda mostra Rua Benedito Gianelli, 291: pedir para ela corrigir o perfil.
-- [ ] **Agendamento online.** Os botões abrem a agenda dela no MinhaAgenda. Confirmar que os horários liberados lá estão certos e que ela recebe os avisos.
+- [ ] **Troca de agenda.** O site tem agenda própria, hoje só com dados de teste. Ela **não conversa com o MinhaAgenda**: com as duas abertas, o mesmo horário pode ser vendido duas vezes. Só abrir para clientes quando a Michelli trocar de agenda (ver "Abrir a agenda").
+- [ ] Regras da agenda para ela confirmar: segunda a sexta 10h às 20h, sábado 10h às 12h e 13h às 17h, domingo 10h às 13h; antecedência mínima de 2 horas; até 60 dias à frente; início a cada 30 minutos; sem intervalo entre clientes; até 2 horários futuros por telefone.
 - [x] Número do WhatsApp comercial configurado (08/12/2026). Falta um envio real de teste pelo celular.
 
 ## Serviços e valores
-Tudo segue a agenda online (conferida em 08/12/2026). Se ela mudar lá, é preciso mudar no `config.js`.
+Tudo segue o MinhaAgenda dela (conferido em 08/12/2026). Para mudar preço ou duração: `site/config.js` **e** a tabela `servicos` no Supabase.
 - [ ] Confirmar os preços que divergem do catálogo do WhatsApp e atualizar o catálogo:
 
 | Serviço | Site e agenda | Catálogo |
@@ -37,6 +38,15 @@ Tudo segue a agenda online (conferida em 08/12/2026). Se ela mudar lá, é preci
 ## Depoimentos e Google
 - [ ] Autorização para publicar os depoimentos. Depois, ligar `DEPOIMENTOS_VISIVEIS`. O terceiro não tem data visível.
 - [ ] Confirmar nota e número de avaliações (5,0 e 18) e enviar o link do perfil (`GOOGLE_PROFILE_URL`).
+
+## Abrir a agenda
+Banco em `supabase/`, projeto `delicatto-homologacao` (São Paulo). Painel dela em `/painel/`.
+- [ ] Levar para o banco os horários já marcados no MinhaAgenda e fechar o agendamento online de lá.
+- [ ] Apagar os agendamentos de teste.
+- [ ] Na tabela `ajustes`: `ambiente` = `producao` e `email_estudio` = e-mail dela.
+- [ ] Criar o acesso dela: usuário no Supabase Auth e linha em `administradoras`.
+- [ ] Definir por quanto tempo guardar os dados e revisar `site/privacidade.html` (tirar o aviso de demonstração).
+- [ ] O plano gratuito pausa o projeto depois de 7 dias sem uso. Decidir antes de abrir para clientes.
 
 ## Publicação
 - [x] Criar o registro DNS no Registro.br: `delicatto` CNAME `piva-solutions.github.io`
