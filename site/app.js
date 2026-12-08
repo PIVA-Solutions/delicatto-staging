@@ -44,8 +44,10 @@
   function mensagem() {
     var lista = escolhidos(), comPreco = lista.filter(temPreco);
     var pref = [pedido.dias.trim(), pedido.periodos.join(" ou ")].filter(Boolean).join(", ") || "sem preferência";
-    var linhas = ["Olá, Michelli! Vim pelo site e gostaria de pedir um horário 🌸", "Serviços:"];
-    lista.forEach(function (s) { linhas.push("- " + s.nome + ": " + (temPreco(s) ? reais(s.preco) : "valor a confirmar")); });
+    // Só texto simples: o wa.me quebra emojis, e o WhatsApp transforma linhas com "- " em lista
+    var linhas = ["Olá, Michelli! Vim pelo site e gostaria de pedir um horário.", "", "Serviços:"];
+    lista.forEach(function (s) { linhas.push(s.nome + ": " + (temPreco(s) ? reais(s.preco) : "valor a confirmar")); });
+    linhas.push("");
     if (comPreco.length) linhas.push("Subtotal dos serviços com preço: " + reais(somar(comPreco)));
     linhas.push("Preferência: " + pref, "#SITE");
     return linhas.join("\n").replace(/ /g, " ");
