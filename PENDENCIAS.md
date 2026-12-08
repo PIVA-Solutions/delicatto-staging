@@ -45,7 +45,7 @@ Banco em `supabase/`, projeto `delicatto-homologacao` (São Paulo). Painel dela 
 - [ ] Apagar os agendamentos de teste.
 - [ ] Na tabela `ajustes`: `ambiente` = `producao` e `email_estudio` = e-mail dela.
 - [ ] Criar o acesso dela: usuário no Supabase Auth e linha em `administradoras`.
-- [ ] **Agenda do celular (Android).** `email_estudio` precisa ser a conta Google que ela usa no celular. No celular dela, salvar `nao-responda@pivasolutions.com.br` nos contatos, como "Espaço Delicatto": assim os convites entram sozinhos no Google Agenda. Fazer um agendamento e um cancelamento de teste com ela.
+- [ ] **Agenda do celular (Android).** `email_estudio` precisa ser a conta Google que ela usa no celular. Com ela, fazer um agendamento de teste, abrir o e-mail "Novo agendamento" no Gmail e tocar **uma vez** em "Adicionar à agenda", na faixa do topo (não usar "Sim / Talvez / Não"). Os próximos entram sozinhos (testado com a conta do Paulo em 08/12/2026). Conferir também se o cancelamento pelo painel retira o horário.
 - [ ] Definir por quanto tempo guardar os dados e revisar `site/privacidade.html` (tirar o aviso de demonstração).
 - [ ] O plano gratuito pausa o projeto depois de 7 dias sem uso. Decidir antes de abrir para clientes.
 
