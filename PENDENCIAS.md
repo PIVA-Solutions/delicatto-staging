@@ -3,16 +3,25 @@
 Os dados ficam em `site/config.js`. As perguntas e respostas ficam em `site/index.html`.
 
 ## Confirmar primeiro
-- [ ] **Endereço.** O site usa Rua Benedito Gianelli, 291 (perfil do Google). No catálogo do WhatsApp há um card "Estou em novo endereço" que parece citar outra rua ("Rua Orlando…", ilegível no print). Qual é o atual?
+- [ ] **Endereço.** O site usa Rua Orlando Fratucelli, 37 (agenda online dela, que combina com o card "Estou em novo endereço"). Confirmar, inclusive o CEP 08230-520 (consulta pública). O Google ainda mostra Rua Benedito Gianelli, 291: pedir para ela corrigir o perfil.
+- [ ] **Agendamento online.** Os botões abrem a agenda dela no MinhaAgenda. Confirmar que os horários liberados lá estão certos e que ela recebe os avisos.
 - [x] Número do WhatsApp comercial configurado (08/12/2026). Falta um envio real de teste pelo celular.
 
 ## Serviços e valores
-- [ ] Lista completa das áreas de depilação, com valores e duração (a lista do MinhaAgenda está cortada no print). Enquanto isso existe "Outra área de depilação", sob consulta.
-- [ ] Confirmar os valores vindos só do MinhaAgenda: axilas R$ 40, braço R$ 50, buço com cera R$ 35, costas R$ 40, coxa R$ 45.
-- [ ] Confirmar os valores do catálogo do WhatsApp: design R$ 35, henna R$ 45, limpeza de pele R$ 130, massagem R$ 80, buço com linha R$ 35.
-- [ ] Os valores por área valem para qual cera? E quanto custa a cera quente?
+Tudo segue a agenda online (conferida em 08/12/2026). Se ela mudar lá, é preciso mudar no `config.js`.
+- [ ] Confirmar os preços que divergem do catálogo do WhatsApp e atualizar o catálogo:
+
+| Serviço | Site e agenda | Catálogo |
+| --- | --- | --- |
+| Design de sobrancelhas | R$ 45 | R$ 35 |
+| Design com henna | R$ 55 | R$ 45 |
+| Limpeza de pele | R$ 150, com revitalização à parte (R$ 80) | R$ 130 com revitalização |
+| Massagem relaxante | R$ 100 | R$ 80 |
+| Buço com linha | R$ 45 | R$ 35 |
+
+- [ ] "Buço egípcia" da agenda é o mesmo "Buço com linha" do catálogo? O site tratou como o mesmo serviço.
+- [ ] Os valores por área valem para qual cera? E quanto custa a cera quente? Hoje ela é pedida só pelo WhatsApp.
 - [ ] Delicatto Lips: existe como serviço? Qual o valor? (pronto no config, desligado)
-- Nenhum conflito de preço entre as fontes: o buço custa R$ 35 nas duas.
 
 ## Textos para a Michelli revisar
 - [ ] As seis respostas de "Cuidados antes e depois".

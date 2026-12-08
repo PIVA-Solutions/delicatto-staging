@@ -38,4 +38,4 @@ Todo texto segue contraste WCAG AA.
 - Sem foto boa, usar o fio e a paleta. Nada de banco de imagens com rostos.
 
 ## Texto
-Acolhedor e calmo, com frases curtas. O site recebe **pedidos**: nunca usar "agendado", "reservado" ou "confirmado" para um pedido enviado.
+Acolhedor e calmo, com frases curtas. O horário é escolhido na agenda online. Pelo WhatsApp, o site envia só um **pedido**: nunca dizer que ele já está "agendado", "reservado" ou "confirmado".

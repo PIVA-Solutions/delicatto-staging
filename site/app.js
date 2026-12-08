@@ -24,6 +24,10 @@
   function reais(v) {
     return new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL", minimumFractionDigits: v % 1 ? 2 : 0, maximumFractionDigits: 2 }).format(v);
   }
+  function tempo(min) {
+    var h = Math.floor(min / 60), m = min % 60;
+    return [h ? h + " h" : "", m ? m + " min" : ""].filter(Boolean).join(" ");
+  }
   var servicos = C.SERVICOS.filter(function (s) { return s.ativo; });
 
   /* ---------- Estado do pedido ---------- */
@@ -67,6 +71,12 @@
   }
   $$("[data-duvida]").forEach(function (a) { ligarWhats(a, "Olá, Michelli! Vim pelo site e queria tirar uma dúvida.\n#SITE"); });
 
+  /* ---------- Agenda online ---------- */
+  $$("[data-agenda]").forEach(function (a) {
+    if (!C.AGENDA_URL) { a.hidden = true; return; }
+    a.href = C.AGENDA_URL; a.target = "_blank"; a.rel = "noopener";
+  });
+
   /* ---------- Conteúdo do config ---------- */
   var caixa = $("[data-servicos]");
   C.CATEGORIAS.forEach(function (cat) {
@@ -76,14 +86,19 @@
     if (cat.metodos.length) {
       texto.append(el("dl", "metodos", cat.metodos.map(function (m) { return el("div", "", [el("dt", "", m.nome), el("dd", "", m.texto)]); })));
     }
-    var lista = el("ul", "lista", itens.map(function (s) {
+    function linha(s) {
       var preco = el("span", "preco" + (temPreco(s) ? "" : " sob"), temPreco(s) ? reais(s.preco) : "sob consulta");
       var nome = el("span", "nome", s.nome);
-      if (s.duracao) nome.append(" ", el("span", "tempo", s.duracao + " min"));
+      if (s.duracao) nome.append(" ", el("span", "tempo", tempo(s.duracao)));
       var b = el("button", "adicionar"); b.type = "button"; b.dataset.id = s.id;
       return el("li", "", [nome, preco, b]);
+    }
+    var grupos = itens.map(function (s) { return s.grupo; }).filter(function (g, i, t) { return t.indexOf(g) === i; });
+    var listas = el("div", "listas", grupos.map(function (g) {
+      var ul = el("ul", "lista", itens.filter(function (s) { return s.grupo === g; }).map(linha));
+      return el("div", "", g ? [el("h4", "", g), ul] : ul);
     }));
-    caixa.append(el("div", "categoria", [texto, lista]));
+    caixa.append(el("div", "categoria", [texto, listas]));
   });
 
   if (C.GOOGLE_RATING_VISIVEL) {
@@ -93,8 +108,9 @@
   }
 
   var E = C.ENDERECO, cidade = E.cidade + "/" + E.uf;
-  $("[data-endereco]").append(E.rua, el("br"), E.bairro + ", " + cidade, el("br"), E.cep);
-  $("[data-mapa]").href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent([E.rua, E.bairro, cidade, E.cep].join(", "));
+  $("[data-endereco]").append(E.rua, el("br"), E.bairro + ", " + cidade);
+  if (E.cep) $("[data-endereco]").append(el("br"), E.cep);
+  $("[data-mapa]").href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent([E.rua, E.bairro, cidade, E.cep].filter(Boolean).join(", "));
   var insta = "https://www.instagram.com/" + C.INSTAGRAM + "/";
   $$("[data-instagram]").forEach(function (a) { a.href = insta; a.textContent = "@" + C.INSTAGRAM; });
 
@@ -116,7 +132,7 @@
     "@context": "https://schema.org", "@type": "BeautySalon", name: "Espaço Delicatto",
     description: $('meta[name="description"]').content,
     url: $('link[rel="canonical"]').href, image: $('meta[property="og:image"]').content,
-    address: { "@type": "PostalAddress", streetAddress: E.rua + " - " + E.bairro, addressLocality: E.cidade, addressRegion: E.uf, postalCode: E.cep, addressCountry: "BR" },
+    address: { "@type": "PostalAddress", streetAddress: E.rua + " - " + E.bairro, addressLocality: E.cidade, addressRegion: E.uf, postalCode: E.cep || undefined, addressCountry: "BR" },
     areaServed: C.AREAS_ATENDIDAS.map(function (n) { return { "@type": "Place", name: n + ", " + cidade }; }),
     telephone: numero ? "+" + numero : undefined,
     sameAs: [insta]
@@ -151,7 +167,16 @@
     $("[data-subtotal]").hidden = !com.length;
     $("[data-subtotal] strong").textContent = reais(somar(com));
     $("[data-vazio]").hidden = n > 0;
-    $(".gaveta-pe").hidden = !n; $("[data-previa]").hidden = !n;
+    var minutos = com.reduce(function (t, s) { return t + (s.duracao || 0); }, 0);
+    $("[data-tempo]").textContent = minutos ? "cerca de " + tempo(minutos) : "";
+    // O que não existe na agenda online só pode ser pedido pelo WhatsApp
+    var fora = lista.filter(function (s) { return !s.agenda || !C.AGENDA_URL; }), soFora = n > 0 && fora.length === n;
+    $("[data-whats]").hidden = !n;
+    if (fora.length) $("[data-whats]").open = true;
+    $(".gaveta-pe").hidden = !C.AGENDA_URL || soFora;
+    $("[data-dica]").textContent = fora.length
+      ? fora.map(function (s) { return s.nome; }).join(", ") + ": só pelo WhatsApp, fora da agenda online."
+      : n ? "Na agenda, selecione de novo estes serviços." : "A agenda abre em outra aba.";
     var resto = servicos.filter(function (s) { return lista.indexOf(s) < 0; });
     mais.hidden = !resto.length;
     $("[data-opcoes]").replaceChildren.apply($("[data-opcoes]"), resto.map(function (s) {
@@ -159,9 +184,9 @@
       b.setAttribute("aria-label", "Adicionar " + s.nome);
       return b;
     }));
-    $("[data-conta]").hidden = !n;
+    $$("[data-com-itens]").forEach(function (b) { b.hidden = !n; });
     $("[data-conta]").replaceChildren(String(n), el("span", "so-leitor", n === 1 ? " serviço escolhido" : " serviços escolhidos"));
-    $("[data-barra-conta]").textContent = n ? n + (n === 1 ? " serviço" : " serviços") : "Nenhum serviço ainda";
+    $("[data-barra-conta]").textContent = n + (n === 1 ? " serviço" : " serviços");
     atualizarMensagem();
     salvar();
   }
@@ -193,17 +218,19 @@
     gaveta.classList.remove("saindo");
     document.body.classList.remove("travado");
     document.body.append(aviso);
-    if (origem) origem.focus({ preventScroll: true });
+    // Pedido esvaziado: o botão de origem some, e o foco vai para a lista de serviços
+    (origem && !origem.hidden ? origem : $("#t-servicos")).focus({ preventScroll: true });
   });
   gaveta.addEventListener("cancel", function (e) { e.preventDefault(); fechar(); });
   gaveta.addEventListener("click", function (e) { if (e.target === gaveta) fechar(); });
   gaveta.addEventListener("keydown", function (e) {
     if (e.key === "Escape") { e.preventDefault(); fechar(); return; }
     if (e.key !== "Tab") return;
-    var f = $$("button, a[href], input, summary", gaveta).filter(function (x) { return x.getClientRects().length && x.checkVisibility !== undefined ? x.checkVisibility() : x.getClientRects().length; });
-    var primeiro = f[0], ultimo = f[f.length - 1], atual = document.activeElement;
-    if (e.shiftKey && (atual === primeiro || atual === $("#t-pedido"))) { e.preventDefault(); ultimo.focus(); }
-    else if (!e.shiftKey && atual === ultimo) { e.preventDefault(); primeiro.focus(); }
+    // O Safari pula links no Tab: a ordem é conduzida aqui para o foco nunca sair da gaveta
+    var f = $$("button, a[href], input, summary", gaveta).filter(function (x) { return x.checkVisibility ? x.checkVisibility() : x.getClientRects().length; });
+    var i = f.indexOf(document.activeElement), passo = e.shiftKey ? (i < 0 ? f.length - 1 : i - 1) : i + 1;
+    e.preventDefault();
+    f[(passo + f.length) % f.length].focus();
   });
 
   document.addEventListener("click", function (e) {

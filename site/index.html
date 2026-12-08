@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>Espaço Delicatto | Depilação e cuidados com a pele em Itaquera</title>
-<meta name="description" content="Depilação, sobrancelhas e cuidados com a pele em Itaquera, São Paulo. Atendimento só para mulheres, com hora marcada. Veja os valores e peça seu horário pelo WhatsApp.">
+<meta name="description" content="Depilação, sobrancelhas e cuidados com a pele em Itaquera, São Paulo. Atendimento só para mulheres, com hora marcada. Veja os valores e agende online.">
 <link rel="canonical" href="https://delicatto.pivasolutions.com.br/">
 <meta name="theme-color" content="#FEF1F8">
 <meta property="og:type" content="website">
@@ -41,7 +41,8 @@
       <a href="#cuidados">Cuidados</a>
       <a href="#contato">Contato</a>
     </nav>
-    <button class="botao topo-pedir" type="button" data-abrir-pedido>Pedir horário <span class="conta" data-conta hidden></span></button>
+    <button class="botao botao-leve topo-pedido" type="button" data-abrir-pedido data-com-itens hidden>Seu pedido <span class="conta" data-conta></span></button>
+    <a class="botao topo-pedir" data-agenda>Agendar online<span class="so-leitor"> (abre o MinhaAgenda)</span></a>
     <button class="menu-botao" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
   </div>
 </header>
@@ -62,7 +63,7 @@
       <h1>Cuidado que se sente <em>na pele.</em></h1>
       <p class="sub">Depilação e cuidados com a pele em Itaquera, só para mulheres, com hora marcada e atenção só para você.</p>
       <div class="acoes">
-        <button class="botao" type="button" data-abrir-pedido>Pedir meu horário</button>
+        <a class="botao" data-agenda>Agendar online<span class="so-leitor"> (abre o MinhaAgenda)</span></a>
         <a class="botao botao-leve" href="#servicos">Ver serviços e valores</a>
       </div>
       <p class="selo" data-selo hidden></p>
@@ -74,10 +75,10 @@
   <div class="faixa">
     <div class="cabeca">
       <h2 id="t-servicos" tabindex="-1">Serviços e valores</h2>
-      <p>Adicione o que você quer fazer e envie tudo em um só pedido. A Michelli confirma o seu horário na conversa.</p>
+      <p>Já sabe o que quer? Agende online. Se preferir somar antes, adicione os serviços e veja o valor e o tempo.</p>
     </div>
     <div data-servicos></div>
-    <noscript><p>Para ver os serviços e montar seu pedido, ative o JavaScript do navegador ou fale com a gente no Instagram <a href="https://www.instagram.com/espaco.delicatto/">@espaco.delicatto</a>.</p></noscript>
+    <noscript><p>Veja os serviços e agende pela <a href="https://online.maapp.com.br/espacoDelicatto">agenda online</a>.</p></noscript>
   </div>
 </section>
 
@@ -88,9 +89,9 @@
       <svg class="fio fio-largo" viewBox="0 0 1120 120" aria-hidden="true" data-fio><path class="traco" pathLength="1" d="M-400 70C-240 20-120 96 0 78C36 72 62 44 44 26C26 10 2 34 22 62C60 112 250 30 380 74C424 88 448 46 428 28C408 12 386 38 406 64C450 116 630 34 756 76C800 90 826 46 806 28C786 12 762 38 784 64C840 126 1010 20 1140 60C1280 100 1400 40 1560 66"/></svg>
       <svg class="fio fio-estreito" viewBox="0 0 60 480" preserveAspectRatio="none" aria-hidden="true" data-fio><path class="traco" pathLength="1" d="M34-30C10 0 12 14 26 22C42 30 48 10 34 6C14 2 10 60 24 100C36 136 16 150 22 176C30 196 48 180 36 168C18 154 10 220 26 262C38 296 14 312 22 336C30 356 48 340 36 328C18 314 12 380 28 430C34 452 24 470 30 500"/></svg>
       <ol class="passos">
-        <li><h3>Escolha os serviços</h3><p>Toque em “adicionar” no que você quer fazer. Dá para mudar quando quiser.</p></li>
-        <li><h3>Envie o pedido pelo WhatsApp</h3><p>A mensagem já vai pronta, e você pode editar antes de mandar.</p></li>
-        <li><h3>A Michelli confirma o seu horário na conversa</h3><p>Ela responde com os horários possíveis e tira suas dúvidas.</p></li>
+        <li><h3>Veja os serviços e valores</h3><p>Compare preços e tempo. Se quiser, vá adicionando para saber quanto fica.</p></li>
+        <li><h3>Escolha o horário na agenda online</h3><p>Selecione os serviços e informe nome e telefone. Deixe seu e-mail se quiser receber os avisos do agendamento.</p></li>
+        <li><h3>Ficou com dúvida? Chame a Michelli</h3><p>Pelo WhatsApp, ela também atende o que não está na agenda, como a cera quente.</p></li>
       </ol>
     </div>
   </div>
@@ -103,9 +104,9 @@
     </div>
     <div class="quem-texto">
       <h2 id="t-quem">Quem cuida de você</h2>
-      <p class="quem-frase">Michelli Cordeiro é a dona do Espaço Delicatto, e é com ela que você conversa desde o primeiro pedido.</p>
+      <p class="quem-frase">Michelli Cordeiro é a dona do Espaço Delicatto, e é com ela que você fala no WhatsApp.</p>
       <p>O estúdio fica em Itaquera e recebe só mulheres, sempre com hora marcada. Se for a sua primeira vez, ou se bater vergonha ou medo de doer, conte para ela. Essa conversa também faz parte do cuidado.</p>
-      <button class="botao" type="button" data-abrir-pedido>Pedir horário</button>
+      <a class="botao" data-agenda>Agendar online<span class="so-leitor"> (abre o MinhaAgenda)</span></a>
     </div>
   </div>
 </section>
@@ -147,10 +148,9 @@
       <ul class="avisos"><li>Somente com hora marcada</li><li>Atendimento exclusivo feminino</li></ul>
       <p>Novidades e bastidores no Instagram <a class="ligacao" data-instagram target="_blank" rel="noopener"></a></p>
       <div class="acoes">
-        <button class="botao" type="button" data-abrir-pedido>Pedir horário</button>
+        <a class="botao" data-agenda>Agendar online<span class="so-leitor"> (abre o MinhaAgenda)</span></a>
         <a class="botao botao-leve" data-duvida>Tirar uma dúvida no WhatsApp</a>
       </div>
-      <p class="nota">A Michelli confirma o seu horário na conversa.</p>
     </div>
   </div>
 </section>
@@ -170,30 +170,34 @@
   </div>
 </footer>
 
-<div class="barra"><button class="botao" type="button" data-abrir-pedido><span>Pedir horário</span><span class="barra-conta" data-barra-conta>Nenhum serviço ainda</span></button></div>
+<div class="barra" role="region" aria-label="Agendamento"><button class="botao botao-leve" type="button" data-abrir-pedido data-com-itens data-barra-conta hidden></button><a class="botao" data-agenda>Agendar online<span class="so-leitor"> (abre o MinhaAgenda)</span></a></div>
 
 <dialog class="gaveta" id="pedido" aria-labelledby="t-pedido">
   <div class="gaveta-topo"><h2 id="t-pedido" tabindex="-1">Seu pedido</h2><button class="fechar" type="button" data-fechar>Fechar</button></div>
   <div class="gaveta-corpo">
     <p class="vazio" data-vazio>Comece escolhendo o que você quer fazer.</p>
     <ul class="itens" data-itens aria-label="Serviços escolhidos"></ul>
-    <p class="subtotal" data-subtotal hidden><span>Subtotal dos serviços com preço</span> <strong></strong></p>
+    <p class="subtotal" data-subtotal hidden><span>Subtotal dos serviços com preço<small data-tempo></small></span> <strong></strong></p>
     <div class="consulta" data-consulta hidden><h3>Valor a confirmar</h3><ul class="itens" data-itens-consulta aria-label="Serviços com valor a confirmar"></ul></div>
     <details class="mais" data-mais><summary>Adicionar serviços</summary><div class="opcoes" data-opcoes></div></details>
-    <fieldset><legend>Quando fica melhor para você? <small>(opcional)</small></legend>
-      <div class="periodos">
-        <label><input type="checkbox" name="periodo" value="manhã"><span>Manhã</span></label>
-        <label><input type="checkbox" name="periodo" value="tarde"><span>Tarde</span></label>
-        <label><input type="checkbox" name="periodo" value="noite"><span>Noite</span></label>
-      </div>
-      <label class="dias" for="dias">Dias de preferência</label>
-      <input id="dias" name="dias" type="text" maxlength="80" autocomplete="off" placeholder="Ex.: quinta ou sábado…">
-    </fieldset>
-    <details class="previa" data-previa><summary>Ver a mensagem que será enviada</summary><p data-mensagem></p></details>
+    <details class="whats" data-whats><summary>Pedir pelo WhatsApp</summary>
+      <fieldset><legend>Quando fica melhor para você? <small>(opcional)</small></legend>
+        <div class="periodos">
+          <label><input type="checkbox" name="periodo" value="manhã"><span>Manhã</span></label>
+          <label><input type="checkbox" name="periodo" value="tarde"><span>Tarde</span></label>
+          <label><input type="checkbox" name="periodo" value="noite"><span>Noite</span></label>
+        </div>
+        <label class="dias" for="dias">Dias de preferência</label>
+        <input id="dias" name="dias" type="text" maxlength="80" autocomplete="off" placeholder="Ex.: quinta ou sábado…">
+      </fieldset>
+      <details class="previa"><summary>Ver a mensagem que será enviada</summary><p data-mensagem></p></details>
+      <a class="botao botao-leve" data-enviar>Enviar pedido pelo WhatsApp</a>
+      <p class="nota">A Michelli confirma o seu horário na conversa.</p>
+    </details>
   </div>
   <div class="gaveta-pe">
-    <a class="botao" data-enviar>Enviar pedido pelo WhatsApp</a>
-    <p>A Michelli confirma o seu horário na conversa.</p>
+    <a class="botao" data-agenda>Escolher horário na agenda<span class="so-leitor"> (abre o MinhaAgenda)</span></a>
+    <p data-dica></p>
   </div>
 </dialog>
 <p class="so-leitor" role="status" aria-live="polite" data-aviso></p>

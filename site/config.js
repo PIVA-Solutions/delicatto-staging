@@ -8,14 +8,17 @@ window.DELICATTO = {
   // Só números, com país e DDD. Exemplo de formato: 55 + DDD + número. Vazio = pendente.
   WHATSAPP_NUMBER: "5511986838758",
 
+  // Agenda online da Michelli. Vazio = os botões "Agendar online" somem e fica só o WhatsApp.
+  AGENDA_URL: "https://online.maapp.com.br/espacoDelicatto",
+
   INSTAGRAM: "espaco.delicatto",
 
   ENDERECO: {
-    rua: "Rua Benedito Gianelli, 291",
+    rua: "Rua Orlando Fratucelli, 37",
     bairro: "Itaquera",
     cidade: "São Paulo",
     uf: "SP",
-    cep: "08210-750"
+    cep: "08230-520"
   },
   AREAS_ATENDIDAS: ["Itaquera", "Itaim Paulista"],
 
@@ -23,8 +26,10 @@ window.DELICATTO = {
   GOOGLE_RATING_VISIVEL: true,
   GOOGLE_PROFILE_URL: "",
 
-  // preco: número em reais, ou null = "sob consulta".
-  // duracao: minutos, ou null. ativo: false esconde o item.
+  // Serviços, preços e durações iguais aos da agenda online (conferidos em 08/12/2026).
+  // Mudou lá, mude aqui.
+  // preco: número em reais, ou null = "sob consulta". duracao: minutos, ou null.
+  // agenda: false = não existe na agenda online, só pelo WhatsApp. ativo: false esconde o item.
   CATEGORIAS: [
     {
       id: "depilacao",
@@ -40,20 +45,37 @@ window.DELICATTO = {
     { id: "pele", nome: "Pele e bem-estar", texto: "Para cuidar do rosto ou descansar o corpo.", metodos: [] }
   ],
   SERVICOS: [
-    { id: "axilas", categoria: "depilacao", nome: "Axilas", metodo: "", duracao: 30, preco: 40, ativo: true },
-    { id: "braco", categoria: "depilacao", nome: "Braço", metodo: "", duracao: 30, preco: 50, ativo: true },
-    { id: "buco-cera", categoria: "depilacao", nome: "Buço com cera", metodo: "cera", duracao: 30, preco: 35, ativo: true },
-    { id: "buco-linha", categoria: "depilacao", nome: "Buço com linha", metodo: "linha", duracao: null, preco: 35, ativo: true },
-    { id: "costas", categoria: "depilacao", nome: "Costas", metodo: "", duracao: 30, preco: 40, ativo: true },
-    { id: "coxa", categoria: "depilacao", nome: "Coxa", metodo: "", duracao: 30, preco: 45, ativo: true },
-    { id: "cera-quente", categoria: "depilacao", nome: "Depilação com cera quente", metodo: "cera quente", duracao: null, preco: null, ativo: true },
-    { id: "outra-area", categoria: "depilacao", nome: "Outra área de depilação", metodo: "", duracao: null, preco: null, ativo: true },
-    { id: "design", categoria: "sobrancelhas", nome: "Design de sobrancelhas", metodo: "", duracao: null, preco: 35, ativo: true },
-    { id: "henna", categoria: "sobrancelhas", nome: "Design com henna", metodo: "henna", duracao: null, preco: 45, ativo: true },
-    { id: "limpeza", categoria: "pele", nome: "Limpeza de pele profunda + revitalização", metodo: "", duracao: null, preco: 130, ativo: true },
-    { id: "massagem", categoria: "pele", nome: "Massagem relaxante", metodo: "", duracao: null, preco: 80, ativo: true },
-    // Citado no Instagram. Só ativar depois que a Michelli confirmar.
-    { id: "lips", categoria: "pele", nome: "Delicatto Lips", metodo: "", duracao: null, preco: null, ativo: false }
+    { id: "buco-cera", categoria: "depilacao", grupo: "Rosto", nome: "Buço", duracao: 30, preco: 35, agenda: true, ativo: true },
+    { id: "buco-linha", categoria: "depilacao", grupo: "Rosto", nome: "Buço com linha (egípcia)", duracao: 30, preco: 45, agenda: true, ativo: true },
+    { id: "nariz", categoria: "depilacao", grupo: "Rosto", nome: "Nariz", duracao: 15, preco: 35, agenda: true, ativo: true },
+    { id: "orelha", categoria: "depilacao", grupo: "Rosto", nome: "Orelha", duracao: 30, preco: 35, agenda: true, ativo: true },
+    { id: "queixo", categoria: "depilacao", grupo: "Rosto", nome: "Queixo", duracao: 10, preco: 20, agenda: true, ativo: true },
+    { id: "rosto", categoria: "depilacao", grupo: "Rosto", nome: "Rosto", duracao: 30, preco: 50, agenda: true, ativo: true },
+    { id: "axilas", categoria: "depilacao", grupo: "Corpo", nome: "Axilas", duracao: 30, preco: 40, agenda: true, ativo: true },
+    { id: "braco", categoria: "depilacao", grupo: "Corpo", nome: "Braço", duracao: 30, preco: 50, agenda: true, ativo: true },
+    { id: "costas", categoria: "depilacao", grupo: "Corpo", nome: "Costas", duracao: 30, preco: 40, agenda: true, ativo: true },
+    { id: "lombar", categoria: "depilacao", grupo: "Corpo", nome: "Lombar", duracao: 15, preco: 20, agenda: true, ativo: true },
+    { id: "faixa-barriga", categoria: "depilacao", grupo: "Corpo", nome: "Faixa da barriga", duracao: 30, preco: 20, agenda: true, ativo: true },
+    { id: "linha-alba", categoria: "depilacao", grupo: "Corpo", nome: "Linha alba", duracao: 10, preco: 20, agenda: true, ativo: true },
+    { id: "nadega", categoria: "depilacao", grupo: "Corpo", nome: "Nádega", duracao: 20, preco: 35, agenda: true, ativo: true },
+    { id: "coxa", categoria: "depilacao", grupo: "Corpo", nome: "Coxa", duracao: 30, preco: 45, agenda: true, ativo: true },
+    { id: "meia-perna", categoria: "depilacao", grupo: "Corpo", nome: "Meia perna", duracao: 30, preco: 55, agenda: true, ativo: true },
+    { id: "perna-inteira", categoria: "depilacao", grupo: "Corpo", nome: "Perna inteira", duracao: 60, preco: 75, agenda: true, ativo: true },
+    { id: "virilha-cavada", categoria: "depilacao", grupo: "Íntima", nome: "Virilha cavada (somente biquíni)", duracao: 30, preco: 85, agenda: true, ativo: true },
+    { id: "virilha-completa", categoria: "depilacao", grupo: "Íntima", nome: "Virilha completa", duracao: 60, preco: 95, agenda: true, ativo: true },
+    { id: "intima", categoria: "depilacao", grupo: "Íntima", nome: "Íntima", duracao: 60, preco: 100, agenda: true, ativo: true },
+    { id: "perianal", categoria: "depilacao", grupo: "Íntima", nome: "Perianal", duracao: 10, preco: 40, agenda: true, ativo: true },
+    { id: "intima-axilas", categoria: "depilacao", grupo: "Combinados", nome: "Íntima + axilas", duracao: 65, preco: 130, agenda: true, ativo: true },
+    { id: "intima-meia-perna", categoria: "depilacao", grupo: "Combinados", nome: "Íntima + meia perna", duracao: 90, preco: 140, agenda: true, ativo: true },
+    { id: "intima-perna", categoria: "depilacao", grupo: "Combinados", nome: "Íntima + perna inteira", duracao: 120, preco: 163, agenda: true, ativo: true },
+    { id: "intima-perna-axilas", categoria: "depilacao", grupo: "Combinados", nome: "Íntima + perna inteira + axilas", duracao: 130, preco: 195, agenda: true, ativo: true },
+    { id: "cera-quente", categoria: "depilacao", grupo: "Outro método", nome: "Depilação com cera quente", duracao: null, preco: null, agenda: false, ativo: true },
+    { id: "design", categoria: "sobrancelhas", grupo: "", nome: "Design de sobrancelhas", duracao: 40, preco: 45, agenda: true, ativo: true },
+    { id: "henna", categoria: "sobrancelhas", grupo: "", nome: "Design com henna", duracao: 30, preco: 55, agenda: true, ativo: true },
+    { id: "limpeza", categoria: "pele", grupo: "", nome: "Limpeza de pele", duracao: 120, preco: 150, agenda: true, ativo: true },
+    { id: "revitalizacao", categoria: "pele", grupo: "", nome: "Revitalização facial", duracao: 60, preco: 80, agenda: true, ativo: true },
+    { id: "massagem", categoria: "pele", grupo: "", nome: "Massagem relaxante", duracao: 60, preco: 100, agenda: true, ativo: true },
+    { id: "lips", categoria: "pele", grupo: "", nome: "Delicatto Lips", duracao: null, preco: null, agenda: false, ativo: false }
   ],
 
   // Trechos literais. Só ligar com a autorização das clientes.
