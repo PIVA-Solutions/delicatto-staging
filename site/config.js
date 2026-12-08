@@ -6,7 +6,7 @@ window.DELICATTO = {
   AMBIENTE: "staging",
 
   // Só números, com país e DDD. Exemplo de formato: 55 + DDD + número. Vazio = pendente.
-  WHATSAPP_NUMBER: "",
+  WHATSAPP_NUMBER: "5511986838758",
 
   INSTAGRAM: "espaco.delicatto",
 

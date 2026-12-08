@@ -4,7 +4,7 @@ Os dados ficam em `site/config.js`. As perguntas e respostas ficam em `site/inde
 
 ## Confirmar primeiro
 - [ ] **Endereço.** O site usa Rua Benedito Gianelli, 291 (perfil do Google). No catálogo do WhatsApp há um card "Estou em novo endereço" que parece citar outra rua ("Rua Orlando…", ilegível no print). Qual é o atual?
-- [ ] **Número do WhatsApp comercial.** Sem ele, os botões mostram "Número em configuração". Preencher `WHATSAPP_NUMBER`.
+- [x] Número do WhatsApp comercial configurado (08/12/2026). Falta um envio real de teste pelo celular.
 
 ## Serviços e valores
 - [ ] Lista completa das áreas de depilação, com valores e duração (a lista do MinhaAgenda está cortada no print). Enquanto isso existe "Outra área de depilação", sob consulta.
