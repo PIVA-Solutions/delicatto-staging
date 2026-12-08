@@ -49,6 +49,7 @@ Banco em `supabase/`, projeto `delicatto-homologacao` (São Paulo). Painel dela 
 - [ ] O plano gratuito pausa o projeto depois de 7 dias sem uso. Decidir antes de abrir para clientes.
 
 ## Publicação
+- Ao mudar CSS ou JS, trocar o `?v=` nos três HTML (`index`, `privacidade`, `painel/index`). Sem isso, o navegador mistura arquivos antigos e novos por até 10 minutos.
 - [x] Criar o registro DNS no Registro.br: `delicatto` CNAME `piva-solutions.github.io`
 - [x] Domínio e HTTPS ligados no GitHub Pages (08/12/2026).
 - [ ] Na produção: remover o `noindex` do `index.html`, trocar `AMBIENTE` para `"producao"` e atualizar o domínio nos metadados.
