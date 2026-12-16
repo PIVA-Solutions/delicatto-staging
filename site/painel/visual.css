@@ -1,0 +1,50 @@
+/* Painel do Espaço Delicatto: as cores, as fontes e o rosto do site */
+@font-face { font-family: "Cormorant Garamond"; src: url("/assets/fontes/cormorant-garamond.woff2") format("woff2"); font-weight: 500 600; font-display: swap; }
+@font-face { font-family: "Cormorant Garamond"; src: url("/assets/fontes/cormorant-garamond-italico.woff2") format("woff2"); font-weight: 500; font-style: italic; font-display: swap; }
+@font-face { font-family: "Mulish"; src: url("/assets/fontes/mulish.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
+:root {
+  --pa-fundo: #FFFAFC; --pa-superficie: #FCEAF1; --pa-texto: #4A4046; --pa-suave: #6B5C65; --pa-destaque: #824452; --pa-destaque-texto: #fff; --pa-borda: #EFD8E1; --pa-raio: 18px;
+  --pa-fonte-titulo: "Cormorant Garamond", Georgia, serif; --pa-fonte-texto: "Mulish", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --pa-campo-borda: #A98391; --pa-raio-campo: 14px; --pa-erro: #9B1C31;
+  --pa-ok: #E3EFDF; --pa-ok-texto: #2C4A26; --pa-falta: #F8D7DC; --pa-falta-texto: #7A1B2B; --pa-alerta: #FBE4C6; --pa-alerta-texto: #5E3A12; --pa-encaixe: #EADFF0; --pa-encaixe-texto: #513564;
+  --mel-claro: #F9D6AC; --mel: #EFB67C; --vinho: #43232D;
+}
+body { min-height: 100svh; background: linear-gradient(180deg, #FFF5F8, #FDEBF1 420px, #FFF8FA 1100px) no-repeat #FFF8FA; }
+h1, h2 { font-style: italic; font-weight: 500; letter-spacing: -.015em; color: var(--vinho); }
+h2 { font-size: 32px; line-height: 1.05; }
+.faixa-demo { background: var(--vinho); color: #FFF5F8; }
+.botao { border-radius: 999px; padding-inline: 26px; }
+.botao:hover:not(:disabled) { background: #6F3844; }
+.botao.leve:hover:not(:disabled) { background: var(--pa-superficie); }
+input:not([type="checkbox"], [type="radio"]):focus-visible, select:focus-visible { outline-offset: 0; }
+
+.topo { border: 0; padding-block: 16px 8px; }
+.casa .topo .marca { height: 84px; margin-block: -6px; }
+.casa .topo [data-nome] { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+nav { gap: 6px; padding: 6px; border: 0; border-radius: 999px; background: #F9DFE8; width: fit-content; max-width: 100%; }
+nav button { border: 0; border-radius: 999px; padding-inline: 20px; color: #5C4450; }
+nav button:hover { color: var(--vinho); }
+nav button[aria-current] { background: #fff; color: var(--pa-destaque); box-shadow: 0 2px 10px rgba(130, 68, 82, .14); }
+.item { background: #fff; box-shadow: 0 1px 0 #F3DEE6, 0 10px 30px -18px rgba(130, 68, 82, .4); }
+.item.cancelado, .item.bloqueio { background: none; box-shadow: none; }
+.item time { font-size: 18px; color: var(--pa-destaque); }
+.cal .hoje span { text-decoration-color: var(--mel); text-decoration-thickness: 3px; }
+@media (max-width: 560px) { nav.muitas { width: 100%; border-radius: 24px; } nav:not(.muitas) { width: 100%; } nav button { padding-inline: 6px; } }
+
+/* Entrada: o rosto do logo se desenha, com a cera morna embaixo */
+.casa.fora main { max-width: none; min-height: 100svh; padding: 0; display: grid; }
+.entrada { display: grid; min-height: 100svh; }
+.entrada-lado { display: flex; flex-direction: column; justify-content: center; padding: 32px 24px 48px; }
+.entrada-lado > .cartao-form { width: 100%; margin: 20px auto 0; }
+.entrada h1 { font-size: clamp(40px, 5vw, 56px); line-height: .95; }
+.entrada .botao { width: 100%; }
+.casa .entrada-lado > .marca { height: 130px; }
+@media (min-width: 900px) {
+  .entrada { grid-template-columns: 1.1fr 1fr; }
+  .entrada-arte { display: block; position: relative; overflow: hidden; background: linear-gradient(180deg, #FFF5F8, #FBDFE5 46%, #F9D9CF 72%, var(--mel-claro) 88%, var(--mel)); }
+  .entrada-arte::before { content: ""; position: absolute; inset: 8% 10% 0; background: url("/assets/rosto.webp") center bottom / contain no-repeat;
+    -webkit-mask: linear-gradient(#000 45%, transparent 55%) 0 0 / 100% 230%; mask: linear-gradient(#000 45%, transparent 55%) 0 0 / 100% 230%; animation: traca 1.5s cubic-bezier(.45, .1, .6, 1) both; }
+  .casa .entrada-lado > .marca { height: 150px; }
+}
+@keyframes traca { from { -webkit-mask-position: 0 100%; mask-position: 0 100%; } to { -webkit-mask-position: 0 0; mask-position: 0 0; } }
+@media (prefers-reduced-motion: reduce) { .entrada-arte::before { animation: none; } }

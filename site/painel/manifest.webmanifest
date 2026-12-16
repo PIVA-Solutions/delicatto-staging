@@ -1,0 +1,11 @@
+{
+  "name": "Painel Espaço Delicatto",
+  "short_name": "Delicatto",
+  "lang": "pt-BR",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FFF5F8",
+  "theme_color": "#FFF5F8",
+  "icons": [{ "src": "/assets/icone-180.png", "sizes": "180x180", "type": "image/png", "purpose": "any" }]
+}
