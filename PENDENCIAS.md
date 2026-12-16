@@ -42,7 +42,7 @@ Tudo segue o MinhaAgenda dela (conferido em 08/12/2026). Preço e duração se m
 - [ ] Confirmar nota e número de avaliações (5,0 e 18) e enviar o link do perfil (`google.link`).
 
 ## Abrir a agenda
-A agenda própria e o `/painel/` saíram do site em 08/12/2026. O painel agora é o da PIVA Agenda, em https://agenda.pivasolutions.com.br/painel/. A pasta `supabase/` é o histórico da agenda antiga.
+A agenda própria saiu do site em 08/12/2026. O painel agora é o da PIVA Agenda, em https://agenda.pivasolutions.com.br/painel/; o `/painel/` do site só leva até ele (`site/painel/index.html`, que o `montar.mjs` não toca). A pasta `supabase/` é o histórico da agenda antiga.
 - [ ] Criar o acesso da Michelli no painel da PIVA Agenda.
 - [ ] Levar os horários já marcados no MinhaAgenda e fechar o agendamento online de lá.
 - [ ] Passar a empresa para produção (passo a passo no README da PIVA Agenda), com OK do Paulo.
